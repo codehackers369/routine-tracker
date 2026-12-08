@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="manifest" href="./manifest.json" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>21-Day Routine & Weighted Habit Tracker</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom subtle scrollbars for smooth horizontal grid scrolling */
+    .custom-scrollbar::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f8fafc;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Hide number input arrows for clean weight inputs */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    /* Smooth check pop animation */
+    @keyframes checkPop {
+      0% { transform: scale(0.75); }
+      60% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+    .animate-check {
+      animation: checkPop 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Smooth zoom scaling for grid & chart */
+    #zoomableWorkspace {
+      transform-origin: top left;
+      transition: transform 0.15s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased h-screen overflow-hidden flex flex-col">
+
+  <!-- Slide-out Routine Drawer Backdrop -->
+  <div id="drawerBackdrop" onclick="closeDrawer()" class="fixed inset-0 z-40 bg-slate-900/30 backdrop-blur-[1px] hidden transition-opacity"></div>
+
+  <!-- Slide-out Routine Sidebar Drawer -->
+  <aside id="routineDrawer" class="fixed inset-y-0 left-0 z-50 w-72 bg-white border-r border-slate-200 shadow-2xl transform -translate-x-full transition-transform duration-200 ease-out flex flex-col">
+    <div class="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-lg bg-brand-600 text-white flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <span class="font-bold text-sm text-slate-900">Routines</span>
+      </div>
+      <button onclick="closeDrawer()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="drawerRoutineList" class="flex-1 overflow-y-auto custom-scrollbar p-3 space-y-1.5">
+      <!-- Routine items populated via JS -->
+    </div>
+
+    <div class="p-3 border-t border-slate-100">
+      <button onclick="openNewRoutineModal()" class="w-full py-2.5 px-3 rounded-xl bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700 transition flex items-center justify-center gap-1.5 shadow-xs">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+        </svg>
+        <span>Add Routine</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Minimalist Full-Width Top Bar -->
+  <header class="bg-white border-b border-slate-200 z-30 shrink-0">
+    <div class="w-full px-3 sm:px-5 h-13 py-2 flex items-center justify-between gap-3">
+      <!-- Left: Hamburger Menu + Active Routine Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button
+          onclick="openDrawer()"
+          aria-label="Open Routines Menu"
+          class="p-2 rounded-xl text-slate-700 hover:bg-slate-100 active:scale-95 transition shrink-0"
+        >
+          <!-- Three Horizontal Lines -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <div class="flex items-center gap-1.5 min-w-0">
+          <h1 id="activeRoutineTitle" onclick="openRenameRoutineModal()" class="text-base sm:text-lg font-bold text-slate-900 tracking-tight truncate cursor-pointer hover:text-brand-600 transition">
+            Routine 1
+          </h1>
+          <button onclick="openRenameRoutineModal()" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition shrink-0">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Compact KPIs + Zoom & Fullscreen Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Avg & Weight Pill -->
+        <div class="hidden md:flex items-center gap-2.5 bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-1 text-xs">
+          <span class="text-slate-500">Avg: <strong id="overallAvgScore" class="text-brand-600 font-bold">0%</strong></span>
+          <span class="text-slate-300">|</span>
+          <span class="text-slate-500">Weight: <strong id="totalWeightBadge" class="text-emerald-600 font-bold">100%</strong></span>
+        </div>
+
+        <!-- Zoom Controls -->
+        <div class="flex items-center bg-slate-100/90 border border-slate-200/80 rounded-xl p-0.5">
+          <button onclick="adjustZoom(-0.1)" class="p-1.5 rounded-lg text-slate-600 hover:bg-white hover:text-slate-900 transition" aria-label="Zoom Out">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 12H4" />
+            </svg>
+          </button>
+
+          <button onclick="fitAllDaysToScreen()" id="zoomLevelBtn" class="px-2 py-1 text-[11px] font-bold text-slate-700 hover:text-brand-600 transition min-w-[46px] text-center">
+            Fit
+          </button>
+
+          <button onclick="adjustZoom(0.1)" class="p-1.5 rounded-lg text-slate-600 hover:bg-white hover:text-slate-900 transition" aria-label="Zoom In">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Fit All Days Button -->
+        <button onclick="fitAllDaysToScreen()" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition">
+          Fit All
+        </button>
+
+        <!-- Browser Fullscreen Toggle -->
+        <button onclick="toggleFullScreen()" id="fullscreenBtn" aria-label="Toggle Fullscreen" class="p-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Screen Scrollable Workspace -->
+  <main id="mainScrollContainer" class="flex-1 w-full overflow-auto custom-scrollbar p-2 sm:p-4">
+    <div id="zoomableWorkspace" class="w-full space-y-4">
+
+      <!-- Core Matrix Grid -->
+      <section class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden flex flex-col">
+        <div id="tableScrollWrapper" class="overflow-x-auto custom-scrollbar relative">
+          <table class="w-full border-collapse text-left select-none" id="trackerTable">
+            <thead id="trackerTableHead">
+              <!-- Generated dynamically -->
+            </thead>
+            <tbody id="trackerTableBody" class="divide-y divide-slate-100">
+              <!-- Generated dynamically -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Minimalist '+' Action Footer -->
+        <div class="px-3 sm:px-4 py-2.5 bg-slate-50/70 border-t border-slate-200/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button onclick="openAddWorkModal()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-semibold shadow-xs hover:bg-brand-700 active:scale-[0.99] transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Work</span>
+            </button>
+
+            <button onclick="addDayColumn()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-semibold shadow-xs hover:bg-slate-50 active:scale-[0.99] transition">
+              <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Day</span>
+            </button>
+
+            <button id="removeLastDayBtn" onclick="removeLastDay()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
+              <span>− Day</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Real-Time Weighted Progress Bar Graph -->
+      <section class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-3 sm:p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-bold text-slate-800">Progress</h2>
+          <div id="hoveredBarReadout" class="text-xs font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">
+            0% – 100%
+          </div>
+        </div>
+
+        <div class="overflow-x-auto custom-scrollbar pb-1">
+          <div id="barChartWrapper" class="w-full relative pt-5 pb-1">
+            <!-- Y-axis gridlines -->
+            <div class="relative h-44 flex flex-col justify-between pointer-events-none">
+              <div class="border-b border-dashed border-slate-200 flex items-center text-[10px] text-slate-400">
+                <span class="-mt-4">100%</span>
+              </div>
+              <div class="border-b border-dashed border-slate-200 flex items-center text-[10px] text-slate-400">
+                <span class="-mt-4">75%</span>
+              </div>
+              <div class="border-b border-dashed border-slate-200 flex items-center text-[10px] text-slate-400">
+                <span class="-mt-4">50%</span>
+              </div>
+              <div class="border-b border-dashed border-slate-200 flex items-center text-[10px] text-slate-400">
+                <span class="-mt-4">25%</span>
+              </div>
+              <div class="border-b border-slate-300 flex items-center text-[10px] text-slate-400">
+                <span class="-mt-4">0%</span>
+              </div>
+
+              <!-- Dynamic Bars Overlay -->
+              <div id="barChartBars" class="absolute inset-0 pl-8 pr-1 flex items-end gap-1 pointer-events-auto">
+                <!-- Bars rendered via JS -->
+              </div>
+            </div>
+
+            <!-- X-axis Labels -->
+            <div id="barChartLabels" class="pl-8 pr-1 flex items-center gap-1 mt-1.5">
+              <!-- Labels rendered via JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Custom Modal Dialog -->
+  <div id="appModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-[2px] p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-sm w-full p-5 transform transition-all" onclick="event.stopPropagation()">
+      <h3 id="modalTitle" class="text-base font-bold text-slate-900">Title</h3>
+      <p id="modalDescription" class="text-xs text-slate-500 mt-1 hidden"></p>
+
+      <div id="modalInputWrapper" class="mt-3.5">
+        <input id="modalInput" type="text" placeholder="Enter name..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" />
+      </div>
+
+      <div class="mt-5 flex items-center justify-end gap-2">
+        <button onclick="closeModal()" class="px-3.5 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition">
+          Cancel
+        </button>
+        <button id="modalConfirmBtn" class="px-3.5 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700 transition">
+          Save
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toastMessage">Saved</span>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Application State & LocalStorage Persistence
+     */
+    const STORAGE_KEY = 'daily_routine_21_tracker_v1';
+
+    let appState = {
+      activeRoutineId: null,
+      routines: []
+    };
+
+    let modalCallback = null;
+    let currentZoom = 1;
+    let isFitMode = true;
+
+    // Generate unique IDs
+    function uid(prefix = 'id') {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    // Create default starter data for immediate usability
+    function createStarterRoutine(name = 'Routine 1') {
+      const rId = uid('routine');
+      const tasks = [
+        { id: uid('task'), name: 'Morning Deep Work / DSA (90m)', weight: 40, locked: false },
+        { id: uid('task'), name: 'Workout & Mobility (45m)', weight: 25, locked: false },
+        { id: uid('task'), name: 'Read 20 Pages Non-Fiction', weight: 20, locked: false },
+        { id: uid('task'), name: 'Zero Sugar & 3L Water', weight: 15, locked: false }
+      ];
+
+      // Pre-populate sample ticks for Days 1 to 4 so the user sees the weighted bar graph right away
+      const ticks = {};
+      ticks[tasks[0].id] = { 1: true, 2: true, 3: false, 4: true };
+      ticks[tasks[1].id] = { 1: true, 2: true, 3: true, 4: true };
+      ticks[tasks[2].id] = { 1: true, 2: false, 3: true, 4: true };
+      ticks[tasks[3].id] = { 1: true, 2: true, 3: true, 4: false };
+
+      return {
+        id: rId,
+        name: name,
+        daysCount: 21,
+        tasks: tasks,
+        ticks: ticks
+      };
+    }
+
+    // Load from localStorage or initialize default
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.routines) && parsed.routines.length > 0) {
+            appState = parsed;
+            if (!appState.routines.some(r => r.id === appState.activeRoutineId)) {
+              appState.activeRoutineId = appState.routines[0].id;
+            }
+            return;
+          }
+        }
+      } catch (err) {
+        console.error('Failed to load state from localStorage:', err);
+      }
+
+      const starter = createStarterRoutine('Routine 1');
+      appState = {
+        activeRoutineId: starter.id,
+        routines: [starter]
+      };
+      saveState();
+    }
+
+    // Save to localStorage
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        console.error('Failed to save state to localStorage:', err);
+      }
+    }
+
+    function getActiveRoutine() {
+      return appState.routines.find(r => r.id === appState.activeRoutineId) || appState.routines[0];
+    }
+
+    /**
+     * Smart Weight Auto-Distribution Algorithm (Strictly Sums to 100%)
+     * When a task's weight is changed (or added/removed), remaining weight is
+     * distributed proportionally across unlocked tasks with largest-remainder rounding.
+     */
+    function rebalanceWeights(routine, changedTaskId = null, targetWeight = null) {
+      const tasks = routine.tasks;
+      if (tasks.length === 0) return;
+
+      if (tasks.length === 1) {
+        tasks[0].weight = 100;
+        return;
+      }
+
+      // Clamp target weight between 0 and 100
+      if (changedTaskId !== null && targetWeight !== null) {
+        const changedTask = tasks.find(t => t.id === changedTaskId);
+        if (changedTask) {
+          // Calculate sum of other locked tasks
+          const otherLockedSum = tasks
+            .filter(t => t.id !== changedTaskId && t.locked)
+            .reduce((acc, t) => acc + t.weight, 0);
+
+          const maxAllowed = Math.max(0, 100 - otherLockedSum);
+          changedTask.weight = Math.min(maxAllowed, Math.max(0, Math.round(targetWeight)));
+        }
+      }
+
+      // Identify fixed tasks (the changed task + any locked tasks)
+      const fixedTasks = tasks.filter(t => t.id === changedTaskId || t.locked);
+      const adjustableTasks = tasks.filter(t => t.id !== changedTaskId && !t.locked);
+
+      const fixedSum = fixedTasks.reduce((sum, t) => sum + t.weight, 0);
+      let remaining = 100 - fixedSum;
+
+      if (adjustableTasks.length === 0) {
+        // If all tasks are locked/fixed and sum != 100, adjust the changed task or last task
+        const fallback = tasks.find(t => t.id === changedTaskId) || tasks[tasks.length - 1];
+        fallback.weight = Math.max(0, fallback.weight + remaining);
+        return;
+      }
+
+      if (remaining <= 0) {
+        adjustableTasks.forEach(t => { t.weight = 0; });
+        return;
+      }
+
+      const currentAdjustableSum = adjustableTasks.reduce((sum, t) => sum + t.weight, 0);
+
+      // Proportional distribution with Largest Remainder Method to guarantee exact integer sum of 100
+      let rawShares = [];
+      if (currentAdjustableSum === 0) {
+        const equalShare = remaining / adjustableTasks.length;
+        rawShares = adjustableTasks.map(t => ({ task: t, exact: equalShare }));
+      } else {
+        rawShares = adjustableTasks.map(t => ({
+          task: t,
+          exact: (t.weight / currentAdjustableSum) * remaining
+        }));
+      }
+
+      let flooredSum = 0;
+      const distributed = rawShares.map(item => {
+        const floored = Math.floor(item.exact);
+        flooredSum += floored;
+        return {
+          task: item.task,
+          floored: floored,
+          remainder: item.exact - floored
+        };
+      });
+
+      let leftover = remaining - flooredSum;
+      distributed.sort((a, b) => b.remainder - a.remainder);
+
+      for (let i = 0; i < distributed.length; i++) {
+        distributed[i].task.weight = distributed[i].floored + (i < leftover ? 1 : 0);
+      }
+    }
+
+    /**
+     * Routine Management (Switch, Create, Rename, Delete)
+     */
+    function switchRoutine(routineId) {
+      appState.activeRoutineId = routineId;
+      saveState();
+      renderAll();
+    }
+
+    /**
+     * Drawer, Fullscreen & Zoom Controls
+     */
+    function openDrawer() {
+      renderDrawerList();
+      document.getElementById('drawerBackdrop').classList.remove('hidden');
+      document.getElementById('routineDrawer').classList.remove('-translate-x-full');
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawerBackdrop').classList.add('hidden');
+      document.getElementById('routineDrawer').classList.add('-translate-x-full');
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function applyZoom(scale, fitActive = false) {
+      currentZoom = Math.max(0.45, Math.min(1.6, Number(scale.toFixed(2))));
+      isFitMode = fitActive;
+
+      const workspace = document.getElementById('zoomableWorkspace');
+      const zoomBtn = document.getElementById('zoomLevelBtn');
+
+      if (currentZoom === 1) {
+        workspace.style.transform = '';
+        workspace.style.width = '100%';
+      } else {
+        workspace.style.transform = `scale(${currentZoom})`;
+        workspace.style.width = `${(100 / currentZoom).toFixed(2)}%`;
+      }
+
+      zoomBtn.textContent = isFitMode ? 'Fit' : `${Math.round(currentZoom * 100)}%`;
+    }
+
+    function adjustZoom(delta) {
+      applyZoom(currentZoom + delta, false);
+    }
+
+    function fitAllDaysToScreen() {
+      // Reset zoom to 100% and switch grid cells into responsive full-screen fit mode
+      applyZoom(1, true);
+      renderTable();
+      renderBarChart();
+    }
+
+    /**
+     * Routine Management (Switch, Create, Rename, Delete)
+     */
+    function switchRoutine(routineId) {
+      appState.activeRoutineId = routineId;
+      saveState();
+      closeDrawer();
+      renderAll();
+    }
+
+    function openNewRoutineModal() {
+      closeDrawer();
+      const nextNum = appState.routines.length + 1;
+      openModal({
+        title: 'New Routine',
+        inputValue: `Routine ${nextNum}`,
+        placeholder: 'Routine name...',
+        confirmText: 'Create',
+        onConfirm: (val) => {
+          const cleanName = val.trim() || `Routine ${nextNum}`;
+          const newRoutine = {
+            id: uid('routine'),
+            name: cleanName,
+            daysCount: 21,
+            tasks: [
+              { id: uid('task'), name: 'Activity 1', weight: 50, locked: false },
+              { id: uid('task'), name: 'Activity 2', weight: 50, locked: false }
+            ],
+            ticks: {}
+          };
+          appState.routines.push(newRoutine);
+          appState.activeRoutineId = newRoutine.id;
+          saveState();
+          renderAll();
+        }
+      });
+    }
+
+    function openRenameRoutineModal(targetId = null) {
+      const routine = targetId
+        ? appState.routines.find(r => r.id === targetId)
+        : getActiveRoutine();
+      if (!routine) return;
+
+      openModal({
+        title: 'Rename Routine',
+        inputValue: routine.name,
+        placeholder: 'Routine name',
+        confirmText: 'Save',
+        onConfirm: (val) => {
+          const clean = val.trim();
+          if (clean) {
+            routine.name = clean;
+            saveState();
+            renderAll();
+            renderDrawerList();
+          }
+        }
+      });
+    }
+
+    function confirmDeleteRoutine(targetId = null) {
+      if (appState.routines.length <= 1) return;
+      const routine = targetId
+        ? appState.routines.find(r => r.id === targetId)
+        : getActiveRoutine();
+      if (!routine) return;
+
+      openModal({
+        title: `Delete "${routine.name}"?`,
+        hideInput: true,
+        confirmText: 'Delete',
+        isDanger: true,
+        onConfirm: () => {
+          appState.routines = appState.routines.filter(r => r.id !== routine.id);
+          if (appState.activeRoutineId === routine.id) {
+            appState.activeRoutineId = appState.routines[0].id;
+          }
+          saveState();
+          renderAll();
+          renderDrawerList();
+        }
+      });
+    }
+
+    /**
+     * Activity / Work & Day Operations
+     */
+    function openAddWorkModal() {
+      openModal({
+        title: 'Add Work',
+        inputValue: '',
+        placeholder: 'Activity name...',
+        confirmText: 'Add',
+        onConfirm: (val) => {
+          const name = val.trim();
+          if (!name) return;
+
+          const routine = getActiveRoutine();
+          const newTask = {
+            id: uid('task'),
+            name: name,
+            weight: 0,
+            locked: false
+          };
+
+          const fairShare = Math.round(100 / (routine.tasks.length + 1));
+          routine.tasks.push(newTask);
+          routine.ticks[newTask.id] = {};
+
+          rebalanceWeights(routine, newTask.id, fairShare);
+          saveState();
+          renderAll();
+        }
+      });
+    }
+
+    function openEditTaskModal(taskId) {
+      const routine = getActiveRoutine();
+      const task = routine.tasks.find(t => t.id === taskId);
+      if (!task) return;
+
+      openModal({
+        title: 'Edit Work',
+        inputValue: task.name,
+        placeholder: 'Activity name',
+        confirmText: 'Save',
+        onConfirm: (val) => {
+          const clean = val.trim();
+          if (clean) {
+            task.name = clean;
+            saveState();
+            renderAll();
+          }
+        }
+      });
+    }
+
+    function confirmDeleteRoutine() {
+      if (appState.routines.length <= 1) {
+        showToast('At least one routine must remain');
+        return;
+      }
+      const routine = getActiveRoutine();
+      openModal({
+        title: `Delete "${routine.name}"?`,
+        description: 'This will permanently remove this routine and all its 21-day progress data.',
+        hideInput: true,
+        confirmText: 'Delete Routine',
+        isDanger: true,
+        onConfirm: () => {
+          appState.routines = appState.routines.filter(r => r.id !== routine.id);
+          appState.activeRoutineId = appState.routines[0].id;
+          saveState();
+          renderAll();
+          showToast(`Deleted "${routine.name}"`);
+        }
+      });
+    }
+
+    /**
+     * Activity / Work & Day Operations
+     */
+    function openAddWorkModal() {
+      openModal({
+        title: 'Add New Activity',
+        description: 'Weights will automatically rebalance across all activities to equal 100%.',
+        inputLabel: 'Work / Activity Name',
+        inputValue: '',
+        placeholder: 'e.g., Solve 3 LeetCode Problems',
+        confirmText: 'Add Work',
+        onConfirm: (val) => {
+          const name = val.trim();
+          if (!name) return;
+
+          const routine = getActiveRoutine();
+          const newTask = {
+            id: uid('task'),
+            name: name,
+            weight: 0,
+            locked: false
+          };
+
+          // Give new task an initial fair share before rebalancing
+          const fairShare = Math.round(100 / (routine.tasks.length + 1));
+          routine.tasks.push(newTask);
+          routine.ticks[newTask.id] = {};
+
+          rebalanceWeights(routine, newTask.id, fairShare);
+          saveState();
+          renderAll();
+          showToast(`Added "${name}"`);
+        }
+      });
+    }
+
+    function openEditTaskModal(taskId) {
+      const routine = getActiveRoutine();
+      const task = routine.tasks.find(t => t.id === taskId);
+      if (!task) return;
+
+      openModal({
+        title: 'Edit Activity Name',
+        description: 'Rename this task without changing its tracked completion ticks.',
+        inputLabel: 'Work / Activity Name',
+        inputValue: task.name,
+        placeholder: 'Activity name',
+        confirmText: 'Save Changes',
+        onConfirm: (val) => {
+          const clean = val.trim();
+          if (clean) {
+            task.name = clean;
+            saveState();
+            renderAll();
+            showToast('Activity updated');
+          }
+        }
+      });
+    }
+
+    function deleteTask(taskId) {
+      const routine = getActiveRoutine();
+      routine.tasks = routine.tasks.filter(t => t.id !== taskId);
+      delete routine.ticks[taskId];
+
+      // Unlock if only 1 task remains
+      if (routine.tasks.length === 1) {
+        routine.tasks[0].locked = false;
+      }
+
+      rebalanceWeights(routine);
+      saveState();
+      renderAll();
+      showToast('Activity removed & weights rebalanced');
+    }
+
+    function handleWeightInput(taskId, newVal) {
+      const routine = getActiveRoutine();
+      const parsed = parseInt(newVal, 10);
+      const validWeight = isNaN(parsed) ? 0 : Math.max(0, Math.min(100, parsed));
+
+      rebalanceWeights(routine, taskId, validWeight);
+      saveState();
+      renderAll();
+    }
+
+    function toggleTaskLock(taskId) {
+      const routine = getActiveRoutine();
+      const task = routine.tasks.find(t => t.id === taskId);
+      if (!task) return;
+
+      // Prevent locking all tasks simultaneously
+      const lockedCount = routine.tasks.filter(t => t.locked).length;
+      if (!task.locked && lockedCount >= routine.tasks.length - 1) {
+        return;
+      }
+
+      task.locked = !task.locked;
+      saveState();
+      renderAll();
+    }
+
+    function addDayColumn() {
+      const routine = getActiveRoutine();
+      routine.daysCount += 1;
+      saveState();
+      renderAll();
+    }
+
+    function removeLastDay() {
+      const routine = getActiveRoutine();
+      if (routine.daysCount <= 1) return;
+
+      const removedDay = routine.daysCount;
+      routine.daysCount -= 1;
+
+      Object.keys(routine.ticks).forEach(taskId => {
+        if (routine.ticks[taskId]) {
+          delete routine.ticks[taskId][removedDay];
+        }
+      });
+
+      saveState();
+      renderAll();
+    }
+
+    function toggleTick(taskId, dayNum) {
+      const routine = getActiveRoutine();
+      if (!routine.ticks[taskId]) {
+        routine.ticks[taskId] = {};
+      }
+      routine.ticks[taskId][dayNum] = !routine.ticks[taskId][dayNum];
+      saveState();
+
+      renderTableBody();
+      renderBarChart();
+      updateSummaryBadges();
+    }
+
+    /**
+     * Calculation Helpers
+     */
+    function getDayScore(routine, dayNum) {
+      if (!routine || routine.tasks.length === 0) return 0;
+      let total = 0;
+      for (const task of routine.tasks) {
+        if (routine.ticks[task.id] && routine.ticks[task.id][dayNum]) {
+          total += Number(task.weight) || 0;
+        }
+      }
+      return Math.min(100, Math.round(total));
+    }
+
+    function getRoutineAverageScore(routine) {
+      if (!routine || routine.daysCount === 0 || routine.tasks.length === 0) return 0;
+      let sum = 0;
+      for (let d = 1; d <= routine.daysCount; d++) {
+        sum += getDayScore(routine, d);
+      }
+      return Math.round(sum / routine.daysCount);
+    }
+
+    /**
+     * Rendering Functions
+     */
+    function renderAll() {
+      renderDrawerList();
+      renderRoutineHeader();
+      renderTable();
+      renderBarChart();
+    }
+
+    function renderDrawerList() {
+      const container = document.getElementById('drawerRoutineList');
+      if (!container) return;
+      const activeId = appState.activeRoutineId;
+      const canDelete = appState.routines.length > 1;
+
+      container.innerHTML = appState.routines.map(r => {
+        const isActive = r.id === activeId;
+        return `
+          <div class="group flex items-center justify-between gap-1 px-2.5 py-2 rounded-xl transition ${
+            isActive
+              ? 'bg-brand-50 text-brand-700 font-semibold'
+              : 'text-slate-700 hover:bg-slate-100 font-medium'
+          }">
+            <button
+              onclick="switchRoutine('${r.id}')"
+              class="flex items-center gap-2.5 flex-1 min-w-0 text-left text-xs"
+            >
+              <span class="w-2 h-2 rounded-full shrink-0 ${isActive ? 'bg-brand-600' : 'bg-slate-300'}"></span>
+              <span class="truncate">${escapeHtml(r.name)}</span>
+            </button>
+
+            <div class="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+              <button
+                onclick="openRenameRoutineModal('${r.id}')"
+                class="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-white"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                </svg>
+              </button>
+              ${canDelete ? `
+                <button
+                  onclick="confirmDeleteRoutine('${r.id}')"
+                  class="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-white"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderRoutineHeader() {
+      const routine = getActiveRoutine();
+      if (!routine) return;
+
+      document.getElementById('activeRoutineTitle').textContent = routine.name;
+      updateSummaryBadges();
+
+      const removeDayBtn = document.getElementById('removeLastDayBtn');
+      if (routine.daysCount > 1) {
+        removeDayBtn.classList.remove('hidden');
+      } else {
+        removeDayBtn.classList.add('hidden');
+      }
+    }
+
+    function updateSummaryBadges() {
+      const routine = getActiveRoutine();
+      if (!routine) return;
+
+      const avg = getRoutineAverageScore(routine);
+      const weightSum = routine.tasks.reduce((acc, t) => acc + (Number(t.weight) || 0), 0);
+
+      document.getElementById('overallAvgScore').textContent = `${avg}%`;
+
+      const weightEl = document.getElementById('totalWeightBadge');
+      weightEl.textContent = `${weightSum}%`;
+      weightEl.className = weightSum === 100
+        ? 'text-emerald-600 font-bold'
+        : 'text-amber-600 font-bold';
+    }
+
+    function renderTable() {
+      renderTableHead();
+      renderTableBody();
+    }
+
+    function renderTableHead() {
+      const routine = getActiveRoutine();
+      const thead = document.getElementById('trackerTableHead');
+
+      // Adaptive day header sizing so all 21 days fit cleanly on full screen
+      const dayColClass = isFitMode
+        ? 'py-2 px-0.5 text-center border-b border-l border-slate-200/80 bg-slate-50/90 min-w-[30px]'
+        : 'py-2.5 px-1.5 text-center border-b border-l border-slate-200/80 bg-slate-50/90 min-w-[44px]';
+
+      let dayHeaders = '';
+      for (let d = 1; d <= routine.daysCount; d++) {
+        dayHeaders += `
+          <th class="${dayColClass}">
+            <div class="text-[9px] font-semibold uppercase text-slate-400 leading-none">D</div>
+            <div class="text-xs font-bold text-slate-700 mt-0.5">${d}</div>
+          </th>
+        `;
+      }
+
+      const firstColWidth = isFitMode
+        ? 'min-w-[205px] sm:min-w-[235px] max-w-[250px]'
+        : 'min-w-[250px] sm:min-w-[290px]';
+
+      thead.innerHTML = `
+        <tr>
+          <th class="sticky left-0 z-20 bg-slate-50 py-2.5 px-3 border-b border-r border-slate-200 ${firstColWidth} shadow-[2px_0_5px_-2px_rgba(0,0,0,0.05)]">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Work</span>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Weight</span>
+            </div>
+          </th>
+          ${dayHeaders}
+        </tr>
+      `;
+    }
+
+    function renderTableBody() {
+      const routine = getActiveRoutine();
+      const tbody = document.getElementById('trackerTableBody');
+
+      if (routine.tasks.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="${routine.daysCount + 1}" class="py-10 px-4 text-center text-xs text-slate-400">
+              Click <strong class="text-brand-600">+ Work</strong> to add an activity
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      const boxSizeClass = isFitMode ? 'w-6 h-6 sm:w-7 sm:h-7 rounded-md' : 'w-8 h-8 rounded-lg';
+      const iconSizeClass = isFitMode ? 'w-3.5 h-3.5' : 'w-4 h-4';
+
+      const rowsHtml = routine.tasks.map(task => {
+        let dayCells = '';
+        for (let d = 1; d <= routine.daysCount; d++) {
+          const isChecked = !!(routine.ticks[task.id] && routine.ticks[task.id][d]);
+          dayCells += `
+            <td
+              onclick="toggleTick('${task.id}', ${d})"
+              class="p-0.5 text-center border-l border-slate-100 cursor-pointer group hover:bg-brand-50/40 transition-colors"
+            >
+              <div class="${boxSizeClass} mx-auto flex items-center justify-center transition-all ${
+                isChecked
+                  ? 'bg-brand-600 text-white shadow-2xs animate-check'
+                  : 'bg-slate-100/90 text-transparent group-hover:bg-slate-200/70'
+              }">
+                <svg class="${iconSizeClass}" fill="none" stroke="currentColor" stroke-width="2.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+            </td>
+          `;
+        }
+
+        return `
+          <tr class="group/row hover:bg-slate-50/70 transition-colors">
+            <!-- Sticky Activity & Weight Cell -->
+            <td class="sticky left-0 z-10 bg-white group-hover/row:bg-slate-50 py-1.5 px-3 border-r border-slate-200 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.05)]">
+              <div class="flex items-center justify-between gap-1.5">
+                <div class="flex items-center gap-1 min-w-0 flex-1">
+                  <span
+                    onclick="openEditTaskModal('${task.id}')"
+                    class="text-xs font-medium text-slate-800 truncate cursor-pointer hover:text-brand-600 transition"
+                  >
+                    ${escapeHtml(task.name)}
+                  </span>
+
+                  <button
+                    onclick="deleteTask('${task.id}')"
+                    class="p-0.5 rounded text-slate-300 hover:text-rose-600 opacity-0 group-hover/row:opacity-100 transition-opacity shrink-0"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Weight Input + Lock Toggle -->
+                <div class="flex items-center gap-1 shrink-0">
+                  <button
+                    onclick="toggleTaskLock('${task.id}')"
+                    class="p-0.5 rounded text-[11px] transition ${
+                      task.locked
+                        ? 'text-amber-600 bg-amber-50'
+                        : 'text-slate-300 hover:text-slate-600'
+                    }"
+                  >
+                    ${task.locked ? '🔒' : '🔓'}
+                  </button>
+
+                  <div class="relative flex items-center">
+                    <input
+                      type="number"
+                      min="0"
+                      max="100"
+                      value="${task.weight}"
+                      onchange="handleWeightInput('${task.id}', this.value)"
+                      onkeydown="if(event.key==='Enter'){this.blur();}"
+                      aria-label="Weight percentage for ${escapeHtml(task.name)}"
+                      class="w-12 pl-1.5 pr-4 py-0.5 text-right text-xs font-bold rounded-lg border ${
+                        task.locked
+                          ? 'border-amber-300 bg-amber-50/40 text-amber-800'
+                          : 'border-slate-200 bg-slate-50 text-slate-700 focus:bg-white focus:border-brand-500'
+                      } focus:outline-none focus:ring-2 focus:ring-brand-500/30 transition"
+                    />
+                    <span class="absolute right-1 text-[10px] font-semibold text-slate-400 pointer-events-none">%</span>
+                  </div>
+                </div>
+              </div>
+            </td>
+
+            ${dayCells}
+          </tr>
+        `;
+      }).join('');
+
+      // Daily Weighted Total Summary Row
+      let summaryCells = '';
+      for (let d = 1; d <= routine.daysCount; d++) {
+        const score = getDayScore(routine, d);
+        const badgeColor =
+          score === 100
+            ? 'text-emerald-600 font-bold'
+            : score >= 50
+            ? 'text-brand-600 font-semibold'
+            : score > 0
+            ? 'text-slate-600 font-medium'
+            : 'text-slate-300';
+
+        summaryCells += `
+          <td class="py-1.5 px-0.5 text-center border-l border-slate-200/80 bg-slate-50/90 text-[10px] ${badgeColor}">
+            ${score}%
+          </td>
+        `;
+      }
+
+      const summaryRow = `
+        <tr class="border-t border-slate-200 bg-slate-50/90">
+          <td class="sticky left-0 z-10 bg-slate-50 py-1.5 px-3 border-r border-slate-200 text-[11px] font-bold text-slate-600 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.05)]">
+            Score
+          </td>
+          ${summaryCells}
+        </tr>
+      `;
+
+      tbody.innerHTML = rowsHtml + summaryRow;
+    }
+
+    function renderBarChart() {
+      const routine = getActiveRoutine();
+      const barsContainer = document.getElementById('barChartBars');
+      const labelsContainer = document.getElementById('barChartLabels');
+      const wrapper = document.getElementById('barChartWrapper');
+
+      if (isFitMode) {
+        wrapper.style.minWidth = '100%';
+      } else {
+        const minWidthPx = Math.max(680, routine.daysCount * 36);
+        wrapper.style.minWidth = `${minWidthPx}px`;
+      }
+
+      let barsHtml = '';
+      let labelsHtml = '';
+
+      for (let d = 1; d <= routine.daysCount; d++) {
+        const score = getDayScore(routine, d);
+        const barColor =
+          score === 100
+            ? 'bg-emerald-500 hover:bg-emerald-600'
+            : score > 0
+            ? 'bg-brand-500 hover:bg-brand-600'
+            : 'bg-slate-200/70 hover:bg-slate-300';
+
+        const displayHeight = score > 0 ? Math.max(4, score) : 2;
+
+        barsHtml += `
+          <div
+            onmouseenter="updateHoveredBar(${d}, ${score})"
+            onclick="updateHoveredBar(${d}, ${score})"
+            class="flex-1 h-full flex flex-col justify-end items-center group cursor-pointer relative"
+          >
+            <span class="mb-0.5 text-[9px] font-bold text-slate-700 opacity-0 group-hover:opacity-100 transition-opacity select-none">
+              ${score}%
+            </span>
+            <div
+              style="height: ${displayHeight}%"
+              class="w-full max-w-[26px] rounded-t-md transition-all duration-300 ease-out ${barColor}"
+            ></div>
+          </div>
+        `;
+
+        labelsHtml += `
+          <div class="flex-1 text-center text-[10px] font-medium text-slate-500">
+            ${d}
+          </div>
+        `;
+      }
+
+      barsContainer.innerHTML = barsHtml;
+      labelsContainer.innerHTML = labelsHtml;
+    }
+
+    function updateHoveredBar(dayNum, score) {
+      const readout = document.getElementById('hoveredBarReadout');
+      readout.textContent = `Day ${dayNum}: ${score}%`;
+    }
+
+    /**
+     * Modal Helper
+     */
+    function openModal({ title, description = '', inputValue = '', placeholder = '', confirmText = 'Save', hideInput = false, isDanger = false, onConfirm }) {
+      const modal = document.getElementById('appModal');
+      document.getElementById('modalTitle').textContent = title;
+
+      const descEl = document.getElementById('modalDescription');
+      if (description) {
+        descEl.textContent = description;
+        descEl.classList.remove('hidden');
+      } else {
+        descEl.classList.add('hidden');
+      }
+
+      const inputWrapper = document.getElementById('modalInputWrapper');
+      const inputEl = document.getElementById('modalInput');
+
+      if (hideInput) {
+        inputWrapper.classList.add('hidden');
+      } else {
+        inputWrapper.classList.remove('hidden');
+        inputEl.value = inputValue;
+        inputEl.placeholder = placeholder;
+      }
+
+      const confirmBtn = document.getElementById('modalConfirmBtn');
+      confirmBtn.textContent = confirmText;
+      confirmBtn.className = isDanger
+        ? 'px-3.5 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-semibold hover:bg-rose-700 transition'
+        : 'px-3.5 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700 transition';
+
+      modalCallback = () => {
+        if (onConfirm) onConfirm(inputEl.value);
+        closeModal();
+      };
+
+      confirmBtn.onclick = modalCallback;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      if (!hideInput) {
+        setTimeout(() => {
+          inputEl.focus();
+          inputEl.select();
+        }, 40);
+      }
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('appModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      modalCallback = null;
+    }
+
+    document.getElementById('appModal').addEventListener('click', closeModal);
+    document.getElementById('modalInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && modalCallback) {
+        e.preventDefault();
+        modalCallback();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeDrawer();
+      }
+    });
+
+    // Support Ctrl/Cmd + Mouse Wheel for smooth zooming
+    document.getElementById('mainScrollContainer').addEventListener('wheel', (e) => {
+      if (e.ctrlKey || e.metaKey) {
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.08 : -0.08;
+        adjustZoom(delta);
+      }
+    }, { passive: false });
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
