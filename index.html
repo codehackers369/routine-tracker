@@ -44,11 +44,7 @@
       --amber-soft: rgba(245, 158, 11, 0.16);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       height: 100%;
@@ -60,7 +56,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* App Opening Splash Screen (Text Only) */
     .splash-screen {
       position: fixed;
       inset: 0;
@@ -72,11 +67,7 @@
       transition: opacity 0.45s ease, visibility 0.45s ease;
     }
 
-    .splash-screen.hide {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
+    .splash-screen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
 
     .splash-brand {
       color: #000000;
@@ -90,28 +81,13 @@
     }
 
     @keyframes splashPop {
-      0% {
-        opacity: 0;
-        transform: scale(0.78) translateY(10px);
-      }
-      65% {
-        opacity: 1;
-        transform: scale(1.05) translateY(0);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
+      0% { opacity: 0; transform: scale(0.78) translateY(10px); }
+      65% { opacity: 1; transform: scale(1.05) translateY(0); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    .app-shell {
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
+    .app-shell { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
 
-    /* Top Bar */
     .topbar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -124,1002 +100,260 @@
       flex-shrink: 0;
     }
 
-    .topbar-left, .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
+    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 6px; }
     .topbar-left { min-width: 0; }
     .topbar-right { flex-shrink: 0; }
 
     .logo-badge {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      overflow: hidden;
+      width: 30px; height: 30px; border-radius: 9px;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; overflow: hidden;
     }
 
     .title-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      color: var(--text);
-      font-size: 15px;
-      font-weight: 700;
-      padding: 4px 6px;
-      border-radius: 8px;
-      max-width: 155px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: transparent; border: none; cursor: pointer;
+      color: var(--text); font-size: 15px; font-weight: 700;
+      padding: 4px 6px; border-radius: 8px; max-width: 155px;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
-
-    .title-btn:hover {
-      background: var(--surface-subtle);
-      color: var(--brand);
-    }
+    .title-btn:hover { background: var(--surface-subtle); color: var(--brand); }
 
     .kpi-pill {
-      display: none;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 4px 10px;
-      font-size: 12px;
-      color: var(--muted);
+      display: none; align-items: center; gap: 8px;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 4px 10px; font-size: 12px; color: var(--muted);
     }
-
-    @media (min-width: 768px) {
-      .kpi-pill { display: inline-flex; }
-    }
-
+    @media (min-width: 768px) { .kpi-pill { display: inline-flex; } }
     .kpi-pill strong.avg { color: var(--brand); }
     .kpi-pill strong.wt-ok { color: var(--success); }
     .kpi-pill strong.wt-warn { color: var(--amber); }
 
     .btn-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: 600;
+      width: 32px; height: 32px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); display: inline-flex; align-items: center;
+      justify-content: center; cursor: pointer; font-size: 14px; font-weight: 600;
     }
-
     .btn-icon:hover { background: var(--surface-subtle); }
 
     .zoom-group {
-      display: inline-flex;
-      align-items: center;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 2px;
+      display: inline-flex; align-items: center;
+      background: var(--surface-subtle); border: 1px solid var(--border);
+      border-radius: 10px; padding: 2px;
     }
-
     .zoom-btn {
-      border: none;
-      background: transparent;
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 7px;
-      border-radius: 8px;
-      cursor: pointer;
+      border: none; background: transparent; color: var(--text);
+      font-size: 12px; font-weight: 700; padding: 4px 7px;
+      border-radius: 8px; cursor: pointer;
     }
-
     .zoom-btn:hover { background: var(--surface); }
 
     .btn-pill {
-      height: 30px;
-      padding: 0 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+      height: 30px; padding: 0 10px; border-radius: 10px;
+      border: 1px solid var(--border-strong); background: var(--surface);
+      color: var(--text); font-size: 12px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
     }
-
     .btn-pill:hover { background: var(--surface-subtle); }
 
     .btn-primary {
-      height: 30px;
-      padding: 0 12px;
-      border-radius: 10px;
-      border: none;
-      background: var(--brand);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+      height: 30px; padding: 0 12px; border-radius: 10px;
+      border: none; background: var(--brand); color: #ffffff;
+      font-size: 12px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px;
     }
-
     .btn-primary:hover { background: var(--brand-hover); }
 
     .btn-danger-outline {
-      height: 32px;
-      padding: 0 12px;
-      border-radius: 10px;
-      border: 1px solid var(--danger);
-      background: var(--danger-soft);
-      color: var(--danger);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+      height: 32px; padding: 0 12px; border-radius: 10px;
+      border: 1px solid var(--danger); background: var(--danger-soft);
+      color: var(--danger); font-size: 12px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
     }
 
-    /* Sticky Non-Dismissible Alarm Overlay */
     .sticky-alarm-bar {
-      display: none;
-      background: var(--danger);
-      color: #ffffff;
-      padding: 12px 14px;
-      z-index: 90;
+      display: none; background: var(--danger); color: #ffffff;
+      padding: 12px 14px; z-index: 90;
       box-shadow: 0 6px 20px rgba(225, 29, 72, 0.35);
-      flex-direction: column;
-      gap: 10px;
-      flex-shrink: 0;
+      flex-direction: column; gap: 10px; flex-shrink: 0;
     }
-
     .sticky-alarm-bar.active { display: flex; }
-
-    .sticky-alarm-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .sticky-alarm-title {
-      font-size: 14px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .sticky-alarm-meta {
-      font-size: 11px;
-      opacity: 0.9;
-    }
-
-    .sticky-alarm-actions {
-      display: flex;
-      gap: 8px;
-    }
-
+    .sticky-alarm-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .sticky-alarm-title { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .sticky-alarm-meta { font-size: 11px; opacity: 0.9; }
+    .sticky-alarm-actions { display: flex; gap: 8px; }
     .sticky-btn-done {
-      flex: 1;
-      padding: 8px 12px;
-      border: none;
-      border-radius: 10px;
-      background: #ffffff;
-      color: #059669;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
+      flex: 1; padding: 8px 12px; border: none; border-radius: 10px;
+      background: #ffffff; color: #059669; font-size: 12px; font-weight: 800; cursor: pointer;
     }
-
     .sticky-btn-notdone {
-      flex: 1;
-      padding: 8px 12px;
-      border: 1px solid rgba(255,255,255,0.6);
-      border-radius: 10px;
-      background: rgba(0,0,0,0.2);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
+      flex: 1; padding: 8px 12px; border: 1px solid rgba(255,255,255,0.6);
+      border-radius: 10px; background: rgba(0,0,0,0.2); color: #ffffff;
+      font-size: 12px; font-weight: 800; cursor: pointer;
     }
 
-    /* Drawer */
-    .backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      z-index: 40;
-      display: none;
-    }
+    .backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 40; display: none; }
     .backdrop.open { display: block; }
 
     .drawer {
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: 295px;
-      background: var(--surface);
-      border-right: 1px solid var(--border);
-      z-index: 50;
-      transform: translateX(-100%);
-      transition: transform 0.2s ease;
-      display: flex;
-      flex-direction: column;
+      position: fixed; top: 0; left: 0; bottom: 0; width: 295px;
+      background: var(--surface); border-right: 1px solid var(--border);
+      z-index: 50; transform: translateX(-100%); transition: transform 0.2s ease;
+      display: flex; flex-direction: column;
     }
     .drawer.open { transform: translateX(0); }
-
     .drawer-head {
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-weight: 700;
-      font-size: 14px;
+      padding: 12px 14px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      font-weight: 700; font-size: 14px;
     }
-
-    .drawer-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    .drawer-list { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
     .drawer-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 10px;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px;
+      background: var(--bg); display: flex; flex-direction: column; gap: 6px;
     }
-
-    .drawer-card.active {
-      border-color: var(--brand);
-      background: var(--brand-soft);
-    }
-
-    .drawer-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-    }
-
+    .drawer-card.active { border-color: var(--brand); background: var(--brand-soft); }
+    .drawer-card-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
     .drawer-item-btn {
-      flex: 1;
-      text-align: left;
-      background: transparent;
-      border: none;
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      flex: 1; text-align: left; background: transparent; border: none;
+      color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
+    .drawer-date-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; color: var(--muted); }
+    .drawer-date-input { padding: 3px 6px; border: 1px solid var(--border-strong); border-radius: 7px; background: var(--surface); color: var(--text); font-size: 11px; }
+    .drawer-foot { padding: 10px; border-top: 1px solid var(--border); }
 
-    .drawer-date-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .drawer-date-input {
-      padding: 3px 6px;
-      border: 1px solid var(--border-strong);
-      border-radius: 7px;
-      background: var(--surface);
-      color: var(--text);
-      font-size: 11px;
-    }
-
-    .drawer-foot {
-      padding: 10px;
-      border-top: 1px solid var(--border);
-    }
-
-    /* Workspace */
-    .workspace-scroll {
-      flex: 1;
-      overflow: auto;
-      padding: 10px;
-    }
-
-    #zoomableWorkspace {
-      transform-origin: top left;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding-bottom: 16px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      width: 100%;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      user-select: none;
-    }
-
-    th, td {
-      border-bottom: 1px solid var(--surface-subtle);
-      border-left: 1px solid var(--surface-subtle);
-      text-align: center;
-    }
-
+    .workspace-scroll { flex: 1; overflow: auto; padding: 10px; }
+    #zoomableWorkspace { transform-origin: top left; width: 100%; display: flex; flex-direction: column; gap: 12px; padding-bottom: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .table-wrap { overflow-x: auto; width: 100%; }
+    table { width: 100%; border-collapse: collapse; user-select: none; }
+    th, td { border-bottom: 1px solid var(--surface-subtle); border-left: 1px solid var(--surface-subtle); text-align: center; }
     th.day-header-cell {
-      background: var(--bg);
-      padding: 5px 3px;
-      font-size: 10px;
-      color: var(--text);
-      min-width: 42px;
-      line-height: 1.25;
-      cursor: pointer;
-      transition: background 0.12s ease;
+      background: var(--bg); padding: 5px 3px; font-size: 10px; color: var(--text);
+      min-width: 42px; line-height: 1.25; cursor: pointer; transition: background 0.12s ease;
     }
-
-    th.day-header-cell:hover {
-      background: var(--danger-soft);
-      color: var(--danger);
-    }
-
-    th.day-header-cell.today-col {
-      background: var(--brand-soft);
-      color: var(--brand);
-    }
-
-    th.day-header-cell.today-col:hover {
-      background: var(--danger-soft);
-      color: var(--danger);
-    }
-
-    th .d-num {
-      display: block;
-      font-size: 9px;
-      font-weight: 800;
-      color: var(--brand);
-    }
-
-    th .d-day {
-      display: block;
-      font-size: 9px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    th .d-date {
-      display: block;
-      font-size: 10px;
-      font-weight: 800;
-    }
+    th.day-header-cell:hover { background: var(--danger-soft); color: var(--danger); }
+    th.day-header-cell.today-col { background: var(--brand-soft); color: var(--brand); }
+    th.day-header-cell.today-col:hover { background: var(--danger-soft); color: var(--danger); }
+    th .d-num { display: block; font-size: 9px; font-weight: 800; color: var(--brand); }
+    th .d-day { display: block; font-size: 9px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    th .d-date { display: block; font-size: 10px; font-weight: 800; }
 
     th.sticky-col, td.sticky-col {
-      position: sticky;
-      left: 0;
-      border-left: none;
-      border-right: 1px solid var(--border);
-      text-align: left;
-      padding: 7px 10px;
-      min-width: 190px;
-      max-width: 240px;
-      background: var(--surface);
-      z-index: 10;
+      position: sticky; left: 0; border-left: none; border-right: 1px solid var(--border);
+      text-align: left; padding: 7px 10px; min-width: 190px; max-width: 240px;
+      background: var(--surface); z-index: 10;
     }
+    th.sticky-col { background: var(--bg); z-index: 20; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    tr.subtask-row td { background: var(--bg); }
+    tr.subtask-row td.sticky-col { background: var(--bg); padding-left: 26px; }
+    tr.score-row td { background: var(--bg); font-size: 10px; font-weight: 700; padding: 6px 2px; color: var(--muted); }
+    tr.score-row td.sticky-col { background: var(--bg); font-size: 11px; font-weight: 700; color: var(--text); }
 
-    th.sticky-col {
-      background: var(--bg);
-      z-index: 20;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    tr.subtask-row td {
-      background: var(--bg);
-    }
-
-    tr.subtask-row td.sticky-col {
-      background: var(--bg);
-      padding-left: 26px;
-    }
-
-    tr.score-row td {
-      background: var(--bg);
-      font-size: 10px;
-      font-weight: 700;
-      padding: 6px 2px;
-      color: var(--muted);
-    }
-
-    tr.score-row td.sticky-col {
-      background: var(--bg);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .sticky-inner {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .expand-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 10px;
-      cursor: pointer;
-      padding: 2px 4px;
-      border-radius: 4px;
-      flex-shrink: 0;
-    }
-
-    .expand-btn:hover {
-      background: var(--surface-subtle);
-      color: var(--text);
-    }
-
-    .task-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      cursor: pointer;
-      flex: 1;
-    }
-
+    .sticky-inner { display: flex; align-items: center; gap: 6px; }
+    .expand-btn { border: none; background: transparent; color: var(--muted); font-size: 10px; cursor: pointer; padding: 2px 4px; border-radius: 4px; flex-shrink: 0; }
+    .expand-btn:hover { background: var(--surface-subtle); color: var(--text); }
+    .task-label { font-size: 12px; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; flex: 1; }
     .task-label:hover { color: var(--brand); }
-
-    .subtask-label {
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--muted);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      flex: 1;
-    }
-
-    .tick-cell {
-      padding: 3px 2px;
-      cursor: pointer;
-    }
-
+    .subtask-label { font-size: 11px; font-weight: 500; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+    .tick-cell { padding: 3px 2px; cursor: pointer; }
     .tick-box {
-      width: 22px;
-      height: 22px;
-      margin: 0 auto;
-      border-radius: 6px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--surface);
-      color: transparent;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 800;
-      transition: all 0.12s ease;
+      width: 22px; height: 22px; margin: 0 auto; border-radius: 6px;
+      border: 1.5px solid var(--border-strong); background: var(--surface);
+      color: transparent; display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800; transition: all 0.12s ease;
     }
+    .tick-box.state-tick { border-color: var(--success); background: var(--success); color: #ffffff; }
+    .tick-box.state-cross { border-color: var(--danger); background: var(--danger); color: #ffffff; }
+    .tick-box.state-partial { border-color: var(--amber); background: var(--amber); color: #ffffff; }
+    .sub-tick-box { width: 18px; height: 18px; font-size: 10px; border-radius: 5px; }
+    .actions-bar { padding: 8px 12px; background: var(--bg); border-top: 1px solid var(--border); display: flex; align-items: center; gap: 8px; }
 
-    .tick-box.state-tick {
-      border-color: var(--success);
-      background: var(--success);
-      color: #ffffff;
-    }
-
-    .tick-box.state-cross {
-      border-color: var(--danger);
-      background: var(--danger);
-      color: #ffffff;
-    }
-
-    .tick-box.state-partial {
-      border-color: var(--amber);
-      background: var(--amber);
-      color: #ffffff;
-    }
-
-    .sub-tick-box {
-      width: 18px;
-      height: 18px;
-      font-size: 10px;
-      border-radius: 5px;
-    }
-
-    .actions-bar {
-      padding: 8px 12px;
-      background: var(--bg);
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* Charts */
     .chart-card { padding: 14px; }
+    .chart-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .chart-title { font-size: 13px; font-weight: 700; }
+    .readout-badge { font-size: 11px; font-weight: 600; background: var(--surface-subtle); padding: 4px 8px; border-radius: 8px; color: var(--text); }
+    .chart-area { position: relative; height: 135px; padding-left: 34px; border-bottom: 1px solid var(--border-strong); display: flex; align-items: flex-end; gap: 3px; }
+    .y-ticks { position: absolute; left: 0; top: 0; bottom: 0; width: 30px; display: flex; flex-direction: column; justify-content: space-between; font-size: 9px; color: var(--muted); pointer-events: none; }
+    .bar-col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; cursor: pointer; }
+    .bar-fill { width: 100%; max-width: 24px; border-radius: 4px 4px 0 0; transition: height 0.2s ease; }
+    .x-labels { padding-left: 34px; display: flex; gap: 3px; margin-top: 4px; }
+    .x-label { flex: 1; text-align: center; font-size: 9px; color: var(--muted); }
 
-    .chart-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .chart-title {
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .readout-badge {
-      font-size: 11px;
-      font-weight: 600;
-      background: var(--surface-subtle);
-      padding: 4px 8px;
-      border-radius: 8px;
-      color: var(--text);
-    }
-
-    .chart-area {
-      position: relative;
-      height: 135px;
-      padding-left: 34px;
-      border-bottom: 1px solid var(--border-strong);
-      display: flex;
-      align-items: flex-end;
-      gap: 3px;
-    }
-
-    .y-ticks {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 30px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      font-size: 9px;
-      color: var(--muted);
-      pointer-events: none;
-    }
-
-    .bar-col {
-      flex: 1;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      align-items: center;
-      cursor: pointer;
-    }
-
-    .bar-fill {
-      width: 100%;
-      max-width: 24px;
-      border-radius: 4px 4px 0 0;
-      transition: height 0.2s ease;
-    }
-
-    .x-labels {
-      padding-left: 34px;
-      display: flex;
-      gap: 3px;
-      margin-top: 4px;
-    }
-
-    .x-label {
-      flex: 1;
-      text-align: center;
-      font-size: 9px;
-      color: var(--muted);
-    }
-
-    /* Single Tile Below Graph: View Detailed Analysis */
     .detail-launch-tile {
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 700;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      width: 100%; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 16px; display: flex; align-items: center;
+      justify-content: space-between; cursor: pointer; color: var(--text);
+      font-size: 14px; font-weight: 700; transition: border-color 0.15s ease, background 0.15s ease;
     }
+    .detail-launch-tile:hover { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); }
 
-    .detail-launch-tile:hover {
-      border-color: var(--brand);
-      background: var(--brand-soft);
-      color: var(--brand);
-    }
-
-    /* Sub-pages */
-    .subpage-wrap {
-      max-width: 720px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding-bottom: 18px;
-    }
-
-    .subpage-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 12px 14px;
-    }
-
-    .subpage-title {
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    .work-tile-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 10px;
-      padding: 12px;
-    }
-
+    .subpage-wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; padding-bottom: 18px; }
+    .subpage-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; }
+    .subpage-title { font-size: 15px; font-weight: 800; }
+    .work-tile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; padding: 12px; }
     .work-select-tile {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--bg);
-      padding: 14px;
-      text-align: left;
-      cursor: pointer;
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      border: 1px solid var(--border); border-radius: 12px; background: var(--bg);
+      padding: 14px; text-align: left; cursor: pointer; color: var(--text);
+      display: flex; flex-direction: column; gap: 6px;
     }
+    .work-select-tile:hover { border-color: var(--brand); background: var(--brand-soft); }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .stat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+    .stat-label { font-size: 10px; color: var(--muted); font-weight: 600; }
+    .stat-val { font-size: 15px; font-weight: 800; margin-top: 2px; color: var(--text); }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 14px; }
+    .cal-day { border: 1px solid var(--border); border-radius: 8px; padding: 6px 4px; text-align: center; background: var(--bg); font-size: 10px; }
+    .cal-day.tick { background: var(--success-soft); border-color: var(--success); color: var(--success); font-weight: 700; }
+    .cal-day.cross { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); font-weight: 700; }
+    .cal-day.partial { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); font-weight: 700; }
 
-    .work-select-tile:hover {
-      border-color: var(--brand);
-      background: var(--brand-soft);
-    }
+    .editor-body { padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+    .field-group { display: flex; flex-direction: column; gap: 6px; }
+    .field-label { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .form-input { padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--bg); color: var(--text); font-size: 13px; }
+    .subwork-edit-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); font-size: 12px; }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .stat-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-    }
-
-    .stat-label {
-      font-size: 10px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .stat-val {
-      font-size: 15px;
-      font-weight: 800;
-      margin-top: 2px;
-      color: var(--text);
-    }
-
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-
-    .cal-day {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 4px;
-      text-align: center;
-      background: var(--bg);
-      font-size: 10px;
-    }
-
-    .cal-day.tick {
-      background: var(--success-soft);
-      border-color: var(--success);
-      color: var(--success);
-      font-weight: 700;
-    }
-
-    .cal-day.cross {
-      background: var(--danger-soft);
-      border-color: var(--danger);
-      color: var(--danger);
-      font-weight: 700;
-    }
-
-    .cal-day.partial {
-      background: var(--amber-soft);
-      border-color: var(--amber);
-      color: var(--amber);
-      font-weight: 700;
-    }
-
-    /* Edit Work Form */
-    .editor-body {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .field-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .form-input {
-      padding: 8px 10px;
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      background: var(--bg);
-      color: var(--text);
-      font-size: 13px;
-    }
-
-    .subwork-edit-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 7px 10px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--bg);
-      font-size: 12px;
-    }
-
-    /* Schedule Tab */
-    .schedule-container {
-      max-width: 680px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .sched-form {
-      display: grid;
-      grid-template-columns: 1fr auto auto auto;
-      gap: 8px;
-      padding: 12px;
-    }
-
+    .schedule-container { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .sched-form { display: grid; grid-template-columns: 1fr auto auto auto; gap: 8px; padding: 12px; }
     @media (max-width: 640px) {
-      .sched-form {
-        grid-template-columns: 1fr 1fr;
-      }
-      .sched-form input[type="text"] {
-        grid-column: span 2;
-      }
+      .sched-form { grid-template-columns: 1fr 1fr; }
+      .sched-form input[type="text"] { grid-column: span 2; }
     }
-
-    .sched-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .sched-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .sched-info {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .sched-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .sched-time {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .badge-status {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      text-transform: uppercase;
-    }
-
+    .sched-list { display: flex; flex-direction: column; gap: 8px; }
+    .sched-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .sched-info { min-width: 0; flex: 1; }
+    .sched-title { font-size: 13px; font-weight: 700; color: var(--text); }
+    .sched-time { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .badge-status { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px; text-transform: uppercase; }
     .badge-pending { background: var(--brand-soft); color: var(--brand); }
     .badge-done { background: var(--success-soft); color: var(--success); }
     .badge-missed { background: var(--danger-soft); color: var(--danger); }
 
-    /* Bottom Navigation */
-    .bottom-nav {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      display: flex;
-      height: 52px;
-      flex-shrink: 0;
-      z-index: 30;
-    }
+    .bottom-nav { background: var(--surface); border-top: 1px solid var(--border); display: flex; height: 52px; flex-shrink: 0; z-index: 30; }
+    .nav-tab { flex: 1; border: none; background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; }
+    .nav-tab.active { color: var(--brand); background: var(--brand-soft); }
 
-    .nav-tab {
-      flex: 1;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      cursor: pointer;
-    }
-
-    .nav-tab.active {
-      color: var(--brand);
-      background: var(--brand-soft);
-    }
-
-    /* Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      z-index: 60;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 60; display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.open { display: flex; }
-
-    .modal-box {
-      background: var(--surface);
-      border-radius: 14px;
-      padding: 18px;
-      width: 100%;
-      max-width: 360px;
-      border: 1px solid var(--border);
-    }
-
-    .modal-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .modal-desc {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 14px;
-      line-height: 1.45;
-    }
-
-    .modal-input {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      background: var(--bg);
-      color: var(--text);
-      font-size: 13px;
-      margin-bottom: 14px;
-    }
-
-    .setting-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .mini-btn {
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      font-size: 12px;
-      color: var(--muted);
-      padding: 3px 6px;
-      border-radius: 6px;
-    }
-
-    .mini-btn:hover {
-      background: var(--surface-subtle);
-      color: var(--text);
-    }
+    .modal-box { background: var(--surface); border-radius: 14px; padding: 18px; width: 100%; max-width: 360px; border: 1px solid var(--border); }
+    .modal-title { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+    .modal-desc { font-size: 12px; color: var(--muted); margin-bottom: 14px; line-height: 1.45; }
+    .modal-input { width: 100%; padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--bg); color: var(--text); font-size: 13px; margin-bottom: 14px; }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+    .mini-btn { background: transparent; border: none; cursor: pointer; font-size: 12px; color: var(--muted); padding: 3px 6px; border-radius: 6px; }
+    .mini-btn:hover { background: var(--surface-subtle); color: var(--text); }
   </style>
 </head>
 <body>
-  <!-- App Opening Splash Animation (Text Only) -->
   <div id="splashScreen" class="splash-screen">
     <div class="splash-brand">✓ Habit</div>
   </div>
 
   <div class="app-shell">
-    <!-- Sticky Non-Dismissible Notification Banner -->
     <div id="stickyAlarmBar" class="sticky-alarm-bar">
       <div class="sticky-alarm-top">
         <div>
@@ -1133,7 +367,6 @@
       </div>
     </div>
 
-    <!-- Drawer -->
     <div id="drawerBackdrop" class="backdrop" onclick="closeDrawer()"></div>
     <aside id="routineDrawer" class="drawer">
       <div class="drawer-head">
@@ -1146,7 +379,6 @@
       </div>
     </aside>
 
-    <!-- Top Header (Logo Only + Routine Name) -->
     <header class="topbar">
       <div class="topbar-left">
         <button class="btn-icon" onclick="openDrawer()" aria-label="Menu">☰</button>
@@ -1179,9 +411,7 @@
       </div>
     </header>
 
-    <!-- Main Content Area -->
     <main id="mainScrollContainer" class="workspace-scroll">
-      <!-- PAGE 1: MAIN ROUTINE GRID + DAILY SCORE ABOVE ADD TILES + GRAPH + DETAILED ANALYSIS TILE -->
       <div id="routineMainPage">
         <div id="zoomableWorkspace">
           <section class="card">
@@ -1220,7 +450,6 @@
         </div>
       </div>
 
-      <!-- PAGE 2: DETAILED ANALYSIS - SELECT A WORK TILE -->
       <div id="detailedWorkListPage" style="display:none;">
         <div class="subpage-wrap">
           <section class="card">
@@ -1233,7 +462,6 @@
         </div>
       </div>
 
-      <!-- PAGE 3: READ-ONLY WORK RESULT PAGE -->
       <div id="workResultReadonlyPage" style="display:none;">
         <div class="subpage-wrap">
           <section class="card chart-card">
@@ -1277,7 +505,6 @@
         </div>
       </div>
 
-      <!-- PAGE 4: DEDICATED EDIT WORK PAGE -->
       <div id="editWorkPage" style="display:none;">
         <div class="subpage-wrap">
           <section class="card">
@@ -1320,7 +547,6 @@
         </div>
       </div>
 
-      <!-- TAB 2: SCHEDULE VIEW -->
       <div id="scheduleTabView" style="display:none;">
         <div class="schedule-container">
           <section class="card">
@@ -1344,7 +570,6 @@
       </div>
     </main>
 
-    <!-- Bottom Navigation -->
     <nav class="bottom-nav">
       <button id="navRoutineBtn" class="nav-tab active" onclick="switchBottomTab('routine')">
         <span>📊</span>
@@ -1357,7 +582,6 @@
     </nav>
   </div>
 
-  <!-- Generic Input / Confirmation Modal -->
   <div id="appModal" class="modal-backdrop" onclick="closeModal()">
     <div class="modal-box" onclick="event.stopPropagation()">
       <div id="modalTitle" class="modal-title">Title</div>
@@ -1370,7 +594,6 @@
     </div>
   </div>
 
-  <!-- Settings Modal -->
   <div id="settingsModal" class="modal-backdrop" onclick="closeSettingsModal()">
     <div class="modal-box" onclick="event.stopPropagation()">
       <div class="modal-title">⚙ Settings</div>
@@ -1518,7 +741,6 @@
       }, 950);
     }
 
-    /* System / Browser Back Navigation Support */
     function recordNavState(tab, subpage) {
       const token = `${tab}:${subpage}`;
       if (!isHandlingPopState && navStack[navStack.length - 1] !== token) {
@@ -1538,70 +760,27 @@
       if (appState.activeTab === 'routine') {
         if (currentSubpage === 'detailList') renderWorkTileGrid();
         else if (currentSubpage === 'detailResult') renderReadonlyWorkResultPage();
-        else {
-          renderTable();
-          renderBarChart();
-        }
+        else { renderTable(); renderBarChart(); }
       } else {
         renderScheduleList();
       }
     }
 
     function handleBackAction() {
-      if (document.getElementById('appModal').classList.contains('open')) {
-        closeModal();
-        window.__canGoBack = true;
-        return;
-      }
-      if (document.getElementById('settingsModal').classList.contains('open')) {
-        closeSettingsModal();
-        window.__canGoBack = true;
-        return;
-      }
-      if (document.getElementById('routineDrawer').classList.contains('open')) {
-        closeDrawer();
-        window.__canGoBack = true;
-        return;
-      }
-
-      if (appState.activeTab === 'schedule') {
-        switchBottomTab('routine');
-        window.__canGoBack = true;
-        return;
-      }
-
-      if (currentSubpage === 'detailResult') {
-        openDetailedWorkListPage();
-        window.__canGoBack = true;
-        return;
-      }
-
-      if (currentSubpage === 'detailList' || currentSubpage === 'editWork') {
-        returnToRoutineMainPage();
-        window.__canGoBack = true;
-        return;
-      }
-
+      if (document.getElementById('appModal').classList.contains('open')) { closeModal(); window.__canGoBack = true; return; }
+      if (document.getElementById('settingsModal').classList.contains('open')) { closeSettingsModal(); window.__canGoBack = true; return; }
+      if (document.getElementById('routineDrawer').classList.contains('open')) { closeDrawer(); window.__canGoBack = true; return; }
+      if (appState.activeTab === 'schedule') { switchBottomTab('routine'); window.__canGoBack = true; return; }
+      if (currentSubpage === 'detailResult') { openDetailedWorkListPage(); window.__canGoBack = true; return; }
+      if (currentSubpage === 'detailList' || currentSubpage === 'editWork') { returnToRoutineMainPage(); window.__canGoBack = true; return; }
       window.__canGoBack = false;
     }
 
     window.addEventListener('popstate', () => {
       isHandlingPopState = true;
-      if (document.getElementById('appModal').classList.contains('open')) {
-        closeModal();
-        isHandlingPopState = false;
-        return;
-      }
-      if (document.getElementById('settingsModal').classList.contains('open')) {
-        closeSettingsModal();
-        isHandlingPopState = false;
-        return;
-      }
-      if (document.getElementById('routineDrawer').classList.contains('open')) {
-        closeDrawer();
-        isHandlingPopState = false;
-        return;
-      }
+      if (document.getElementById('appModal').classList.contains('open')) { closeModal(); isHandlingPopState = false; return; }
+      if (document.getElementById('settingsModal').classList.contains('open')) { closeSettingsModal(); isHandlingPopState = false; return; }
+      if (document.getElementById('routineDrawer').classList.contains('open')) { closeDrawer(); isHandlingPopState = false; return; }
 
       if (navStack.length > 1) {
         navStack.pop();
@@ -1623,27 +802,15 @@
       isHandlingPopState = false;
     });
 
-    /* Theme & Settings */
     function applyTheme() {
       document.body.classList.toggle('dark', appState.darkMode);
       const btn = document.getElementById('themeToggleBtn');
       if (btn) btn.textContent = appState.darkMode ? '☀️ Light Mode' : '🌙 Dark Mode';
     }
 
-    function toggleDarkMode() {
-      appState.darkMode = !appState.darkMode;
-      applyTheme();
-      saveState();
-    }
-
-    function openSettingsModal() {
-      applyTheme();
-      document.getElementById('settingsModal').classList.add('open');
-    }
-
-    function closeSettingsModal() {
-      document.getElementById('settingsModal').classList.remove('open');
-    }
+    function toggleDarkMode() { appState.darkMode = !appState.darkMode; applyTheme(); saveState(); }
+    function openSettingsModal() { applyTheme(); document.getElementById('settingsModal').classList.add('open'); }
+    function closeSettingsModal() { document.getElementById('settingsModal').classList.remove('open'); }
 
     function updateRoutineStartDate(routineId, val) {
       if (!val) return;
@@ -1651,13 +818,9 @@
       if (!r) return;
       r.startDate = val;
       saveState();
-      if (r.id === getActiveRoutine().id) {
-        renderTableHead();
-        renderBarChart();
-      }
+      if (r.id === getActiveRoutine().id) { renderTableHead(); renderBarChart(); }
     }
 
-    /* Navigation Between Tabs & Subpages */
     function syncViewVisibility() {
       const isRoutineTab = appState.activeTab === 'routine';
       const activeSub = (!currentSubpage || currentSubpage === 'none') ? 'main' : currentSubpage;
@@ -1681,17 +844,13 @@
 
     function switchBottomTab(tab) {
       appState.activeTab = tab === 'schedule' ? 'schedule' : 'routine';
-      if (appState.activeTab === 'routine' && (!currentSubpage || currentSubpage === 'none')) {
-        currentSubpage = 'main';
-      }
+      if (appState.activeTab === 'routine' && (!currentSubpage || currentSubpage === 'none')) currentSubpage = 'main';
       saveState();
       syncViewVisibility();
       recordNavState(appState.activeTab, appState.activeTab === 'routine' ? currentSubpage : 'schedule');
 
       if (appState.activeTab === 'routine') {
-        renderTable();
-        renderBarChart();
-        updateSummaryBadges();
+        renderTable(); renderBarChart(); updateSummaryBadges();
       } else {
         renderScheduleList();
       }
@@ -1706,20 +865,9 @@
       renderAll();
     }
 
-    function openDetailedWorkListPage() {
-      appState.activeTab = 'routine';
-      renderWorkTileGrid();
-      showSubpage('detailList');
-    }
+    function openDetailedWorkListPage() { appState.activeTab = 'routine'; renderWorkTileGrid(); showSubpage('detailList'); }
+    function openReadonlyWorkResult(taskId) { activeResultTaskId = taskId; appState.activeTab = 'routine'; renderReadonlyWorkResultPage(); showSubpage('detailResult'); }
 
-    function openReadonlyWorkResult(taskId) {
-      activeResultTaskId = taskId;
-      appState.activeTab = 'routine';
-      renderReadonlyWorkResultPage();
-      showSubpage('detailResult');
-    }
-
-    /* Weight Rebalancing */
     function rebalanceWeights(routine, changedTaskId = null, targetWeight = null) {
       const tasks = routine.tasks;
       if (!tasks.length) return;
@@ -1728,9 +876,7 @@
       if (changedTaskId !== null && targetWeight !== null) {
         const changedTask = tasks.find(t => t.id === changedTaskId);
         if (changedTask) {
-          const otherLockedSum = tasks
-            .filter(t => t.id !== changedTaskId && t.locked)
-            .reduce((acc, t) => acc + t.weight, 0);
+          const otherLockedSum = tasks.filter(t => t.id !== changedTaskId && t.locked).reduce((acc, t) => acc + t.weight, 0);
           changedTask.weight = Math.min(Math.max(0, 100 - otherLockedSum), Math.max(0, Math.round(targetWeight)));
         }
       }
@@ -1745,10 +891,7 @@
         return;
       }
 
-      if (remaining <= 0) {
-        adjustableTasks.forEach(t => { t.weight = 0; });
-        return;
-      }
+      if (remaining <= 0) { adjustableTasks.forEach(t => { t.weight = 0; }); return; }
 
       const adjSum = adjustableTasks.reduce((sum, t) => sum + t.weight, 0);
       const rawShares = adjustableTasks.map(t => ({
@@ -1768,24 +911,12 @@
       dist.forEach((d, idx) => { d.task.weight = d.f + (idx < leftover ? 1 : 0); });
     }
 
-    /* Drawer & Zoom */
-    function openDrawer() {
-      renderDrawerList();
-      document.getElementById('drawerBackdrop').classList.add('open');
-      document.getElementById('routineDrawer').classList.add('open');
-    }
-
-    function closeDrawer() {
-      document.getElementById('drawerBackdrop').classList.remove('open');
-      document.getElementById('routineDrawer').classList.remove('open');
-    }
+    function openDrawer() { renderDrawerList(); document.getElementById('drawerBackdrop').classList.add('open'); document.getElementById('routineDrawer').classList.add('open'); }
+    function closeDrawer() { document.getElementById('drawerBackdrop').classList.remove('open'); document.getElementById('routineDrawer').classList.remove('open'); }
 
     function toggleFullScreen() {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen?.().catch(() => {});
-      } else {
-        document.exitFullscreen?.().catch(() => {});
-      }
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
     }
 
     function applyZoom(scale, fitActive = false) {
@@ -1798,20 +929,9 @@
     }
 
     function adjustZoom(delta) { applyZoom(currentZoom + delta, false); }
+    function fitAllDaysToScreen() { applyZoom(1, true); renderTable(); renderBarChart(); }
 
-    function fitAllDaysToScreen() {
-      applyZoom(1, true);
-      renderTable();
-      renderBarChart();
-    }
-
-    /* Routine & Work CRUD */
-    function switchRoutine(routineId) {
-      appState.activeRoutineId = routineId;
-      saveState();
-      closeDrawer();
-      returnToRoutineMainPage();
-    }
+    function switchRoutine(routineId) { appState.activeRoutineId = routineId; saveState(); closeDrawer(); returnToRoutineMainPage(); }
 
     function openNewRoutineModal() {
       closeDrawer();
@@ -1837,13 +957,7 @@
         title: 'Rename Routine',
         inputValue: r.name,
         confirmText: 'Save',
-        onConfirm: (val) => {
-          if (val.trim()) {
-            r.name = val.trim();
-            saveState();
-            renderAll();
-          }
-        }
+        onConfirm: (val) => { if (val.trim()) { r.name = val.trim(); saveState(); renderAll(); } }
       });
     }
 
@@ -1858,9 +972,7 @@
         confirmText: 'Delete',
         onConfirm: () => {
           appState.routines = appState.routines.filter(x => x.id !== r.id);
-          if (appState.activeRoutineId === r.id) {
-            appState.activeRoutineId = appState.routines[0].id;
-          }
+          if (appState.activeRoutineId === r.id) appState.activeRoutineId = appState.routines[0].id;
           saveState();
           renderAll();
         }
@@ -1888,7 +1000,6 @@
       });
     }
 
-    /* Dedicated Edit Work Page Logic */
     function openEditWorkPage(taskId) {
       const r = getActiveRoutine();
       const task = r.tasks.find(t => t.id === taskId);
@@ -1912,10 +1023,7 @@
       showSubpage('editWork');
     }
 
-    function renderDraftLockBtn() {
-      const btn = document.getElementById('editWorkLockBtn');
-      btn.textContent = draftWork.locked ? '🔒 Locked' : '🔓 Unlocked';
-    }
+    function renderDraftLockBtn() { document.getElementById('editWorkLockBtn').textContent = draftWork.locked ? '🔒 Locked' : '🔓 Unlocked'; }
 
     function toggleDraftLock() {
       const r = getActiveRoutine();
@@ -1943,10 +1051,7 @@
 
     function renderDraftSubworksList() {
       const el = document.getElementById('editSubworksList');
-      if (!draftWork.subtasks.length) {
-        el.innerHTML = `<div style="font-size:11px;color:var(--muted);">No subworks yet.</div>`;
-        return;
-      }
+      if (!draftWork.subtasks.length) { el.innerHTML = `<div style="font-size:11px;color:var(--muted);">No subworks yet.</div>`; return; }
       el.innerHTML = draftWork.subtasks.map(s => `
         <div class="subwork-edit-row">
           <span>${escapeHtml(s.name)}</span>
@@ -1969,12 +1074,8 @@
       task.subtasks = draftWork.subtasks.map(s => ({ id: s.id, name: s.name }));
       if (task.subtasks.length > 0) task.expanded = true;
 
-      draftWork.removedSubIds.forEach(sid => {
-        if (r.subTicks[sid]) delete r.subTicks[sid];
-      });
-      task.subtasks.forEach(s => {
-        if (!r.subTicks[s.id]) r.subTicks[s.id] = {};
-      });
+      draftWork.removedSubIds.forEach(sid => { if (r.subTicks[sid]) delete r.subTicks[sid]; });
+      task.subtasks.forEach(s => { if (!r.subTicks[s.id]) r.subTicks[s.id] = {}; });
 
       rebalanceWeights(r, task.id, updatedWeight);
       syncParentStatesFromSubtasks(r, task);
@@ -1989,9 +1090,7 @@
       if (r.tasks.length <= 1) return;
       const tid = draftWork.id;
       const task = r.tasks.find(t => t.id === tid);
-      if (task && task.subtasks) {
-        task.subtasks.forEach(s => delete r.subTicks[s.id]);
-      }
+      if (task && task.subtasks) task.subtasks.forEach(s => delete r.subTicks[s.id]);
       r.tasks = r.tasks.filter(t => t.id !== tid);
       delete r.ticks[tid];
       if (r.tasks.length === 1) r.tasks[0].locked = false;
@@ -2010,7 +1109,6 @@
       renderTableBody();
     }
 
-    /* Day Addition & Removal with Auto-Adjustment (Even from Middle) */
     function addDayColumn() {
       const r = getActiveRoutine();
       r.daysCount = (Number(r.daysCount) || 0) + 1;
@@ -2039,11 +1137,8 @@
         const map = r.ticks[tid] || {};
         const nextMap = {};
         for (let d = 1; d < r.daysCount; d++) {
-          if (d < dayNum) {
-            if (map[d] !== undefined) nextMap[d] = map[d];
-          } else {
-            if (map[d + 1] !== undefined) nextMap[d] = map[d + 1];
-          }
+          if (d < dayNum) { if (map[d] !== undefined) nextMap[d] = map[d]; }
+          else { if (map[d + 1] !== undefined) nextMap[d] = map[d + 1]; }
         }
         r.ticks[tid] = nextMap;
       });
@@ -2052,11 +1147,8 @@
         const map = r.subTicks[sid] || {};
         const nextMap = {};
         for (let d = 1; d < r.daysCount; d++) {
-          if (d < dayNum) {
-            if (map[d] !== undefined) nextMap[d] = map[d];
-          } else {
-            if (map[d + 1] !== undefined) nextMap[d] = map[d + 1];
-          }
+          if (d < dayNum) { if (map[d] !== undefined) nextMap[d] = map[d]; }
+          else { if (map[d + 1] !== undefined) nextMap[d] = map[d + 1]; }
         }
         r.subTicks[sid] = nextMap;
       });
@@ -2064,9 +1156,7 @@
       r.daysCount -= 1;
       saveState();
       renderAll();
-      if (currentSubpage === 'detailResult') {
-        renderReadonlyWorkResultPage();
-      }
+      if (currentSubpage === 'detailResult') renderReadonlyWorkResultPage();
     }
 
     function getCellState(r, taskId, dayNum) {
@@ -2110,7 +1200,6 @@
       r.subTicks[subId][dayNum] = !r.subTicks[subId][dayNum];
 
       applySubworkAutoStateForDay(r, task, dayNum);
-
       saveState();
       renderTableBody();
       renderBarChart();
@@ -2123,20 +1212,14 @@
       if (!r.ticks[task.id]) r.ticks[task.id] = {};
 
       const doneCount = subs.filter(s => !!r.subTicks[s.id]?.[dayNum]).length;
-      if (doneCount === subs.length) {
-        r.ticks[task.id][dayNum] = STATE_TICK;
-      } else if (doneCount > 0) {
-        r.ticks[task.id][dayNum] = STATE_PARTIAL;
-      } else {
-        r.ticks[task.id][dayNum] = STATE_BLANK;
-      }
+      if (doneCount === subs.length) r.ticks[task.id][dayNum] = STATE_TICK;
+      else if (doneCount > 0) r.ticks[task.id][dayNum] = STATE_PARTIAL;
+      else r.ticks[task.id][dayNum] = STATE_BLANK;
     }
 
     function syncParentStatesFromSubtasks(r, task) {
       if (!task.subtasks || !task.subtasks.length) return;
-      for (let d = 1; d <= r.daysCount; d++) {
-        applySubworkAutoStateForDay(r, task, d);
-      }
+      for (let d = 1; d <= r.daysCount; d++) applySubworkAutoStateForDay(r, task, d);
     }
 
     function getTaskDayRatio(r, task, dayNum) {
@@ -2155,9 +1238,7 @@
     function getDayScore(r, dayNum) {
       if (!r || !r.tasks.length) return 0;
       let total = 0;
-      for (const t of r.tasks) {
-        total += (Number(t.weight) || 0) * getTaskDayRatio(r, t, dayNum);
-      }
+      for (const t of r.tasks) total += (Number(t.weight) || 0) * getTaskDayRatio(r, t, dayNum);
       return Math.min(100, Math.round(total));
     }
 
@@ -2168,7 +1249,6 @@
       return Math.round(sum / r.daysCount);
     }
 
-    /* Rendering */
     function renderAll() {
       applyTheme();
       renderDrawerList();
@@ -2215,10 +1295,7 @@
       wt.className = sum === 100 ? 'wt-ok' : 'wt-warn';
     }
 
-    function renderTable() {
-      renderTableHead();
-      renderTableBody();
-    }
+    function renderTable() { renderTableHead(); renderTableBody(); }
 
     function renderTableHead() {
       const r = getActiveRoutine();
@@ -2233,12 +1310,7 @@
           </th>
         `;
       }
-      document.getElementById('trackerTableHead').innerHTML = `
-        <tr>
-          <th class="sticky-col">Work</th>
-          ${days}
-        </tr>
-      `;
+      document.getElementById('trackerTableHead').innerHTML = `<tr><th class="sticky-col">Work</th>${days}</tr>`;
     }
 
     function renderStateBox(state, isSub = false) {
@@ -2269,11 +1341,7 @@
         let cells = '';
         for (let d = 1; d <= r.daysCount; d++) {
           const st = getCellState(r, task.id, d);
-          cells += `
-            <td class="tick-cell" onclick="cycleTaskTick('${task.id}', ${d})">
-              ${renderStateBox(st, false)}
-            </td>
-          `;
+          cells += `<td class="tick-cell" onclick="cycleTaskTick('${task.id}', ${d})">${renderStateBox(st, false)}</td>`;
         }
 
         const mainRow = `
@@ -2296,19 +1364,11 @@
             let sCells = '';
             for (let d = 1; d <= r.daysCount; d++) {
               const checked = !!r.subTicks[sub.id]?.[d];
-              sCells += `
-                <td class="tick-cell" onclick="toggleSubtaskTick('${task.id}', '${sub.id}', ${d})">
-                  ${renderStateBox(checked ? STATE_TICK : STATE_BLANK, true)}
-                </td>
-              `;
+              sCells += `<td class="tick-cell" onclick="toggleSubtaskTick('${task.id}', '${sub.id}', ${d})">${renderStateBox(checked ? STATE_TICK : STATE_BLANK, true)}</td>`;
             }
             return `
               <tr class="subtask-row">
-                <td class="sticky-col">
-                  <div class="sticky-inner">
-                    <span class="subtask-label">↳ ${escapeHtml(sub.name)}</span>
-                  </div>
-                </td>
+                <td class="sticky-col"><div class="sticky-inner"><span class="subtask-label">↳ ${escapeHtml(sub.name)}</span></div></td>
                 ${sCells}
               </tr>
             `;
@@ -2319,9 +1379,7 @@
       }).join('');
 
       let scoreCells = '';
-      for (let d = 1; d <= r.daysCount; d++) {
-        scoreCells += `<td>${getDayScore(r, d)}%</td>`;
-      }
+      for (let d = 1; d <= r.daysCount; d++) scoreCells += `<td>${getDayScore(r, d)}%</td>`;
 
       tbody.innerHTML = `${rows}<tr class="score-row"><td class="sticky-col">Daily Score</td>${scoreCells}</tr>`;
     }
@@ -2346,11 +1404,8 @@
       document.getElementById('barChartLabels').innerHTML = labels;
     }
 
-    function updateReadout(label, s) {
-      document.getElementById('hoveredBarReadout').textContent = `${label}: ${s}%`;
-    }
+    function updateReadout(label, s) { document.getElementById('hoveredBarReadout').textContent = `${label}: ${s}%`; }
 
-    /* Detailed Work Selection Page & Read-Only Result Page */
     function renderWorkTileGrid() {
       const r = getActiveRoutine();
       const grid = document.getElementById('workTileGrid');
@@ -2374,15 +1429,11 @@
       document.getElementById('readonlyWorkTitle').textContent = task.name;
       document.getElementById('readonlyWorkMeta').textContent = `Weight: ${task.weight}% • Read-Only Summary`;
 
-      let currStreak = 0;
-      let bestStreak = 0;
-      let running = 0;
-      let totalRatio = 0;
+      let currStreak = 0, bestStreak = 0, running = 0, totalRatio = 0;
 
       for (let d = 1; d <= r.daysCount; d++) {
         const st = getCellState(r, task.id, d);
-        const ratio = getTaskDayRatio(r, task, d);
-        totalRatio += ratio;
+        totalRatio += getTaskDayRatio(r, task, d);
         if (st === STATE_TICK || st === STATE_PARTIAL) {
           running += 1;
           if (running > bestStreak) bestStreak = running;
@@ -2403,16 +1454,13 @@
       document.getElementById('roBestStreak').textContent = `${bestStreak} Day${bestStreak === 1 ? '' : 's'}`;
       document.getElementById('roCompletionRate').textContent = `${compRate}%`;
 
-      let calHtml = '';
-      let barsHtml = '';
-      let labelsHtml = '';
+      let calHtml = '', barsHtml = '', labelsHtml = '';
 
       for (let d = 1; d <= r.daysCount; d++) {
         const info = getColumnDateInfo(r.startDate, d - 1);
         const st = getCellState(r, task.id, d);
         const pct = Math.round(getTaskDayRatio(r, task, d) * 100);
-        let cls = '';
-        let symbol = '·';
+        let cls = '', symbol = '·';
         if (st === STATE_TICK) { cls = 'tick'; symbol = '✓'; }
         else if (st === STATE_CROSS) { cls = 'cross'; symbol = '✕'; }
         else if (st === STATE_PARTIAL) { cls = 'partial'; symbol = '−'; }
@@ -2440,7 +1488,6 @@
       document.getElementById('roWorkLabels').innerHTML = labelsHtml;
     }
 
-    /* Schedule & Sticky Non-Dismissible Notifications */
     function initScheduleDefaults() {
       const dateInp = document.getElementById('schedDateInput');
       const timeInp = document.getElementById('schedTimeInput');
@@ -2451,7 +1498,40 @@
       }
     }
 
+    /* Native Android + Browser Notification Bridge */
+    function notifyNativeOrBrowser(payload) {
+      try {
+        if (window.HabitSchedulerChannel && typeof window.HabitSchedulerChannel.postMessage === 'function') {
+          window.HabitSchedulerChannel.postMessage(JSON.stringify(payload));
+          return;
+        }
+      } catch (_) {}
+
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          const notif = new Notification(payload.title, {
+            body: payload.body,
+            requireInteraction: true,
+            tag: payload.tag || 'habit_reminder',
+            renotify: true
+          });
+          notif.onclick = () => {
+            window.focus();
+            switchBottomTab('schedule');
+          };
+        } catch (_) {}
+      }
+    }
+
     function requestNotifPermission() {
+      if (window.HabitSchedulerChannel && typeof window.HabitSchedulerChannel.postMessage === 'function') {
+        notifyNativeOrBrowser({
+          type: 'enabled',
+          title: 'Habit ✓ Alerts Enabled',
+          body: 'Scheduled task reminders will appear on time.'
+        });
+        return;
+      }
       if ('Notification' in window) {
         Notification.requestPermission().then(perm => {
           if (perm === 'granted') {
@@ -2529,18 +1609,12 @@
       const now = Date.now();
       if (appState.activeAlarmId) {
         const activeItem = appState.schedules.find(s => s.id === appState.activeAlarmId && s.status === 'pending');
-        if (activeItem) {
-          showStickyAlarmBanner(activeItem);
-          return;
-        } else {
-          appState.activeAlarmId = null;
-        }
+        if (activeItem) { showStickyAlarmBanner(activeItem); return; }
+        else { appState.activeAlarmId = null; }
       }
 
       const dueItem = appState.schedules.find(s => s.status === 'pending' && s.scheduledAt <= now);
-      if (dueItem) {
-        triggerStickyAlarm(dueItem.id);
-      }
+      if (dueItem) triggerStickyAlarm(dueItem.id);
     }
 
     function triggerStickyAlarm(id) {
@@ -2560,27 +1634,18 @@
     }
 
     function sendSystemStickyNotification(item) {
-      if (!('Notification' in window) || Notification.permission !== 'granted') return;
-      try {
-        const notif = new Notification(`⏰ Habit ✓ Reminder: ${item.title}`, {
-          body: `Scheduled for ${item.date} ${item.time}. Open Habit ✓ and select Task Done or Not Done.`,
-          requireInteraction: true,
-          tag: `sticky_${item.id}`,
-          renotify: true
-        });
-        notif.onclick = () => {
-          window.focus();
-          switchBottomTab('schedule');
-        };
-      } catch (_) {}
+      notifyNativeOrBrowser({
+        type: 'reminder',
+        title: `⏰ Habit ✓ Reminder: ${item.title}`,
+        body: `Scheduled for ${item.date} ${item.time}. Open Habit ✓ and select Task Done or Not Done.`,
+        tag: `sticky_${item.id}`
+      });
     }
 
     function resolveStickyAlarm(outcome) {
       if (!appState.activeAlarmId) return;
       const item = appState.schedules.find(s => s.id === appState.activeAlarmId);
-      if (item) {
-        item.status = outcome;
-      }
+      if (item) item.status = outcome;
       appState.activeAlarmId = null;
       document.getElementById('stickyAlarmBar').classList.remove('active');
       saveState();
@@ -2588,7 +1653,6 @@
       checkScheduledAlarms();
     }
 
-    /* Generic Modal */
     function openModal({ title, description = '', inputValue = '', placeholder = '', confirmText = 'Save', hideInput = false, onConfirm }) {
       document.getElementById('modalTitle').textContent = title;
       const descEl = document.getElementById('modalDesc');
@@ -2606,10 +1670,7 @@
       if (!hideInput) setTimeout(() => { inp.focus(); inp.select(); }, 30);
     }
 
-    function closeModal() {
-      document.getElementById('appModal').classList.remove('open');
-      modalCallback = null;
-    }
+    function closeModal() { document.getElementById('appModal').classList.remove('open'); modalCallback = null; }
 
     function escapeHtml(str) {
       const div = document.createElement('div');
