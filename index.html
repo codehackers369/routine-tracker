@@ -1566,7 +1566,6 @@
       titleEl.value = '';
       saveState();
       renderScheduleList();
-      requestNotifPermission();
     }
 
     function deleteScheduledTask(id) {
@@ -1636,18 +1635,26 @@
     function sendSystemStickyNotification(item) {
       notifyNativeOrBrowser({
         type: 'reminder',
+        id: item.id,
         title: `⏰ Habit ✓ Reminder: ${item.title}`,
-        body: `Scheduled for ${item.date} ${item.time}. Open Habit ✓ and select Task Done or Not Done.`,
+        body: `Scheduled for ${item.date} ${item.time}. Choose Done or Not Done.`,
         tag: `sticky_${item.id}`
       });
     }
 
-    function resolveStickyAlarm(outcome) {
-      if (!appState.activeAlarmId) return;
-      const item = appState.schedules.find(s => s.id === appState.activeAlarmId);
-      if (item) item.status = outcome;
-      appState.activeAlarmId = null;
-      document.getElementById('stickyAlarmBar').classList.remove('active');
+    function resolveStickyAlarm(outcome, targetId = null) {
+      const idToResolve = targetId || appState.activeAlarmId;
+      if (idToResolve) {
+        const item = appState.schedules.find(s => s.id === idToResolve);
+        if (item) {
+          item.status = outcome;
+        }
+      }
+      if (!targetId || targetId === appState.activeAlarmId) {
+        appState.activeAlarmId = null;
+        const bar = document.getElementById('stickyAlarmBar');
+        if (bar) bar.classList.remove('active');
+      }
       saveState();
       renderScheduleList();
       checkScheduledAlarms();
