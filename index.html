@@ -1,0 +1,2635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="manifest" href="./manifest.json" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habit ✓</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --muted: #64748b;
+      --brand: #4f46e5;
+      --brand-hover: #4338ca;
+      --brand-soft: #eef2ff;
+      --success: #10b981;
+      --success-soft: #ecfdf5;
+      --danger: #e11d48;
+      --danger-soft: #fff1f2;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-subtle: #1e293b;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --brand: #6366f1;
+      --brand-hover: #818cf8;
+      --brand-soft: rgba(99, 102, 241, 0.16);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.16);
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.16);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* App Opening Splash Screen (Text Only) */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      background: #10b981;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .splash-screen.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-brand {
+      color: #000000;
+      font-size: 44px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      animation: splashPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes splashPop {
+      0% {
+        opacity: 0;
+        transform: scale(0.78) translateY(10px);
+      }
+      65% {
+        opacity: 1;
+        transform: scale(1.05) translateY(0);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .app-shell {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 30;
+      flex-shrink: 0;
+    }
+
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .topbar-left { min-width: 0; }
+    .topbar-right { flex-shrink: 0; }
+
+    .logo-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .title-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 4px 6px;
+      border-radius: 8px;
+      max-width: 155px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .title-btn:hover {
+      background: var(--surface-subtle);
+      color: var(--brand);
+    }
+
+    .kpi-pill {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (min-width: 768px) {
+      .kpi-pill { display: inline-flex; }
+    }
+
+    .kpi-pill strong.avg { color: var(--brand); }
+    .kpi-pill strong.wt-ok { color: var(--success); }
+    .kpi-pill strong.wt-warn { color: var(--amber); }
+
+    .btn-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .btn-icon:hover { background: var(--surface-subtle); }
+
+    .zoom-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
+    }
+
+    .zoom-btn {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 7px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .zoom-btn:hover { background: var(--surface); }
+
+    .btn-pill {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-pill:hover { background: var(--surface-subtle); }
+
+    .btn-primary {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: none;
+      background: var(--brand);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-primary:hover { background: var(--brand-hover); }
+
+    .btn-danger-outline {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Sticky Non-Dismissible Alarm Overlay */
+    .sticky-alarm-bar {
+      display: none;
+      background: var(--danger);
+      color: #ffffff;
+      padding: 12px 14px;
+      z-index: 90;
+      box-shadow: 0 6px 20px rgba(225, 29, 72, 0.35);
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .sticky-alarm-bar.active { display: flex; }
+
+    .sticky-alarm-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sticky-alarm-title {
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sticky-alarm-meta {
+      font-size: 11px;
+      opacity: 0.9;
+    }
+
+    .sticky-alarm-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .sticky-btn-done {
+      flex: 1;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #059669;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sticky-btn-notdone {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid rgba(255,255,255,0.6);
+      border-radius: 10px;
+      background: rgba(0,0,0,0.2);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Drawer */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 40;
+      display: none;
+    }
+    .backdrop.open { display: block; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 295px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      z-index: 50;
+      transform: translateX(-100%);
+      transition: transform 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .drawer-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .drawer-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-card.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .drawer-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .drawer-item-btn {
+      flex: 1;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .drawer-date-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .drawer-date-input {
+      padding: 3px 6px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 11px;
+    }
+
+    .drawer-foot {
+      padding: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Workspace */
+    .workspace-scroll {
+      flex: 1;
+      overflow: auto;
+      padding: 10px;
+    }
+
+    #zoomableWorkspace {
+      transform-origin: top left;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      width: 100%;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      user-select: none;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--surface-subtle);
+      border-left: 1px solid var(--surface-subtle);
+      text-align: center;
+    }
+
+    th.day-header-cell {
+      background: var(--bg);
+      padding: 5px 3px;
+      font-size: 10px;
+      color: var(--text);
+      min-width: 42px;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    th.day-header-cell:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    th.day-header-cell.today-col {
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    th.day-header-cell.today-col:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    th .d-num {
+      display: block;
+      font-size: 9px;
+      font-weight: 800;
+      color: var(--brand);
+    }
+
+    th .d-day {
+      display: block;
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    th .d-date {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    th.sticky-col, td.sticky-col {
+      position: sticky;
+      left: 0;
+      border-left: none;
+      border-right: 1px solid var(--border);
+      text-align: left;
+      padding: 7px 10px;
+      min-width: 190px;
+      max-width: 240px;
+      background: var(--surface);
+      z-index: 10;
+    }
+
+    th.sticky-col {
+      background: var(--bg);
+      z-index: 20;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    tr.subtask-row td {
+      background: var(--bg);
+    }
+
+    tr.subtask-row td.sticky-col {
+      background: var(--bg);
+      padding-left: 26px;
+    }
+
+    tr.score-row td {
+      background: var(--bg);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 6px 2px;
+      color: var(--muted);
+    }
+
+    tr.score-row td.sticky-col {
+      background: var(--bg);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .sticky-inner {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .expand-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 10px;
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .expand-btn:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .task-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .task-label:hover { color: var(--brand); }
+
+    .subtask-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .tick-cell {
+      padding: 3px 2px;
+      cursor: pointer;
+    }
+
+    .tick-box {
+      width: 22px;
+      height: 22px;
+      margin: 0 auto;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      transition: all 0.12s ease;
+    }
+
+    .tick-box.state-tick {
+      border-color: var(--success);
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .tick-box.state-cross {
+      border-color: var(--danger);
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .tick-box.state-partial {
+      border-color: var(--amber);
+      background: var(--amber);
+      color: #ffffff;
+    }
+
+    .sub-tick-box {
+      width: 18px;
+      height: 18px;
+      font-size: 10px;
+      border-radius: 5px;
+    }
+
+    .actions-bar {
+      padding: 8px 12px;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Charts */
+    .chart-card { padding: 14px; }
+
+    .chart-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chart-title {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .readout-badge {
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--surface-subtle);
+      padding: 4px 8px;
+      border-radius: 8px;
+      color: var(--text);
+    }
+
+    .chart-area {
+      position: relative;
+      height: 135px;
+      padding-left: 34px;
+      border-bottom: 1px solid var(--border-strong);
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
+    .y-ticks {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 9px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .bar-col {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .bar-fill {
+      width: 100%;
+      max-width: 24px;
+      border-radius: 4px 4px 0 0;
+      transition: height 0.2s ease;
+    }
+
+    .x-labels {
+      padding-left: 34px;
+      display: flex;
+      gap: 3px;
+      margin-top: 4px;
+    }
+
+    .x-label {
+      flex: 1;
+      text-align: center;
+      font-size: 9px;
+      color: var(--muted);
+    }
+
+    /* Single Tile Below Graph: View Detailed Analysis */
+    .detail-launch-tile {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .detail-launch-tile:hover {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    /* Sub-pages */
+    .subpage-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 18px;
+    }
+
+    .subpage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px;
+    }
+
+    .subpage-title {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .work-tile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+      padding: 12px;
+    }
+
+    .work-select-tile {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .work-select-tile:hover {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-val {
+      font-size: 15px;
+      font-weight: 800;
+      margin-top: 2px;
+      color: var(--text);
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .cal-day {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 4px;
+      text-align: center;
+      background: var(--bg);
+      font-size: 10px;
+    }
+
+    .cal-day.tick {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .cal-day.cross {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .cal-day.partial {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    /* Edit Work Form */
+    .editor-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .form-input {
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .subwork-edit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      font-size: 12px;
+    }
+
+    /* Schedule Tab */
+    .schedule-container {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sched-form {
+      display: grid;
+      grid-template-columns: 1fr auto auto auto;
+      gap: 8px;
+      padding: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .sched-form {
+        grid-template-columns: 1fr 1fr;
+      }
+      .sched-form input[type="text"] {
+        grid-column: span 2;
+      }
+    }
+
+    .sched-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sched-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sched-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .sched-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .sched-time {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .badge-status {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .badge-pending { background: var(--brand-soft); color: var(--brand); }
+    .badge-done { background: var(--success-soft); color: var(--success); }
+    .badge-missed { background: var(--danger-soft); color: var(--danger); }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      height: 52px;
+      flex-shrink: 0;
+      z-index: 30;
+    }
+
+    .nav-tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+
+    .nav-tab.active {
+      color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 18px;
+      width: 100%;
+      max-width: 360px;
+      border: 1px solid var(--border);
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .modal-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .modal-input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .mini-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 3px 6px;
+      border-radius: 6px;
+    }
+
+    .mini-btn:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <!-- App Opening Splash Animation (Text Only) -->
+  <div id="splashScreen" class="splash-screen">
+    <div class="splash-brand">✓ Habit</div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sticky Non-Dismissible Notification Banner -->
+    <div id="stickyAlarmBar" class="sticky-alarm-bar">
+      <div class="sticky-alarm-top">
+        <div>
+          <div class="sticky-alarm-title">🔔 Scheduled Task Due: <span id="alarmTaskTitle">Task</span></div>
+          <div class="sticky-alarm-meta" id="alarmTaskMeta">Scheduled for now — Choose an action to dismiss</div>
+        </div>
+      </div>
+      <div class="sticky-alarm-actions">
+        <button class="sticky-btn-done" onclick="resolveStickyAlarm('done')">✓ Task Done</button>
+        <button class="sticky-btn-notdone" onclick="resolveStickyAlarm('missed')">✕ Not Done</button>
+      </div>
+    </div>
+
+    <!-- Drawer -->
+    <div id="drawerBackdrop" class="backdrop" onclick="closeDrawer()"></div>
+    <aside id="routineDrawer" class="drawer">
+      <div class="drawer-head">
+        <span>Routines</span>
+        <button class="btn-icon" onclick="closeDrawer()">✕</button>
+      </div>
+      <div id="drawerRoutineList" class="drawer-list"></div>
+      <div class="drawer-foot">
+        <button class="btn-primary" style="width:100%;justify-content:center;" onclick="openNewRoutineModal()">+ Add Routine</button>
+      </div>
+    </aside>
+
+    <!-- Top Header (Logo Only + Routine Name) -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn-icon" onclick="openDrawer()" aria-label="Menu">☰</button>
+        <span class="logo-badge" title="Habit">
+          <svg width="30" height="30" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="36" height="36" rx="9" fill="#10B981" />
+            <path d="M9.5 9.5V26.5" stroke="#000000" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M9.5 18.5H17.5L22.2 25.5L29.5 11.5" stroke="#000000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M17.5 9.5V26.5" stroke="#000000" stroke-width="3.2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <button class="title-btn" id="activeRoutineTitle" onclick="openRenameRoutineModal()">Routine 1</button>
+      </div>
+
+      <div class="topbar-right">
+        <div class="kpi-pill">
+          <span>Avg: <strong id="overallAvgScore" class="avg">0%</strong></span>
+          <span>|</span>
+          <span>Weight: <strong id="totalWeightBadge" class="wt-warn">0%</strong></span>
+        </div>
+
+        <div id="routineZoomControls" class="zoom-group">
+          <button class="zoom-btn" onclick="adjustZoom(-0.1)">−</button>
+          <button class="zoom-btn" id="zoomLevelBtn" onclick="fitAllDaysToScreen()">Fit</button>
+          <button class="zoom-btn" onclick="adjustZoom(0.1)">+</button>
+        </div>
+
+        <button class="btn-icon" onclick="toggleFullScreen()" aria-label="Fullscreen" title="Fullscreen">⛶</button>
+        <button class="btn-icon" onclick="openSettingsModal()" aria-label="Settings" title="Settings">⚙</button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="mainScrollContainer" class="workspace-scroll">
+      <!-- PAGE 1: MAIN ROUTINE GRID + DAILY SCORE ABOVE ADD TILES + GRAPH + DETAILED ANALYSIS TILE -->
+      <div id="routineMainPage">
+        <div id="zoomableWorkspace">
+          <section class="card">
+            <div class="table-wrap">
+              <table>
+                <thead id="trackerTableHead"></thead>
+                <tbody id="trackerTableBody"></tbody>
+              </table>
+            </div>
+            <div class="actions-bar">
+              <button class="btn-primary" onclick="openAddWorkModal()">+ Work</button>
+              <button class="btn-pill" onclick="addDayColumn()">+ Day</button>
+            </div>
+          </section>
+
+          <section class="card chart-card">
+            <div class="chart-top">
+              <span class="chart-title">Daily Weighted Progress</span>
+              <span id="hoveredBarReadout" class="readout-badge">Tap or hover a bar</span>
+            </div>
+            <div class="chart-area">
+              <div class="y-ticks">
+                <span>100%</span>
+                <span>50%</span>
+                <span>0%</span>
+              </div>
+              <div id="barChartBars" style="display:flex;align-items:flex-end;gap:3px;width:100%;height:100%;"></div>
+            </div>
+            <div id="barChartLabels" class="x-labels"></div>
+          </section>
+
+          <button class="detail-launch-tile" onclick="openDetailedWorkListPage()">
+            <span>📈 View Detailed Analysis</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- PAGE 2: DETAILED ANALYSIS - SELECT A WORK TILE -->
+      <div id="detailedWorkListPage" style="display:none;">
+        <div class="subpage-wrap">
+          <section class="card">
+            <div class="subpage-header">
+              <div class="subpage-title">Detailed Analysis — Choose a Work</div>
+              <button class="btn-pill" onclick="handleBackAction()">← Back</button>
+            </div>
+            <div id="workTileGrid" class="work-tile-grid"></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- PAGE 3: READ-ONLY WORK RESULT PAGE -->
+      <div id="workResultReadonlyPage" style="display:none;">
+        <div class="subpage-wrap">
+          <section class="card chart-card">
+            <div class="chart-top">
+              <div>
+                <div class="subpage-title" id="readonlyWorkTitle">Work Result</div>
+                <div style="font-size:11px;color:var(--muted);" id="readonlyWorkMeta">Read-only summary</div>
+              </div>
+              <button class="btn-pill" onclick="handleBackAction()">← Back</button>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-box">
+                <div class="stat-label">Current Streak</div>
+                <div class="stat-val" id="roCurrentStreak">0 Days</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Best Streak</div>
+                <div class="stat-val" id="roBestStreak">0 Days</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Completion Rate</div>
+                <div class="stat-val" id="roCompletionRate">0%</div>
+              </div>
+            </div>
+
+            <div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px;">Calendar Streak View (Read-Only)</div>
+            <div id="roCalendarGrid" class="cal-grid"></div>
+
+            <div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px;">Score Graph</div>
+            <div class="chart-area" style="height:115px;">
+              <div class="y-ticks">
+                <span>100%</span>
+                <span>50%</span>
+                <span>0%</span>
+              </div>
+              <div id="roWorkBars" style="display:flex;align-items:flex-end;gap:3px;width:100%;height:100%;"></div>
+            </div>
+            <div id="roWorkLabels" class="x-labels"></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- PAGE 4: DEDICATED EDIT WORK PAGE -->
+      <div id="editWorkPage" style="display:none;">
+        <div class="subpage-wrap">
+          <section class="card">
+            <div class="subpage-header">
+              <div class="subpage-title">Edit Work</div>
+              <button class="btn-pill" onclick="handleBackAction()">← Cancel</button>
+            </div>
+            <div class="editor-body">
+              <div class="field-group">
+                <label class="field-label" for="editWorkNameInput">Work Name</label>
+                <input id="editWorkNameInput" class="form-input" type="text" />
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                <div class="field-group" style="flex:1;">
+                  <label class="field-label" for="editWorkWeightInput">Weight (%)</label>
+                  <input id="editWorkWeightInput" class="form-input" type="number" min="0" max="100" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label">Weight Lock</label>
+                  <button id="editWorkLockBtn" class="btn-pill" type="button" onclick="toggleDraftLock()">🔓 Unlocked</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">Subworks (Auto-triggers "−" when partially completed)</span>
+                <div style="display:flex;gap:8px;">
+                  <input id="newSubworkDraftInput" class="form-input" style="flex:1;" type="text" placeholder="Add a subwork..." />
+                  <button class="btn-pill" type="button" onclick="addDraftSubwork()">+ Add</button>
+                </div>
+                <div id="editSubworksList" style="display:flex;flex-direction:column;gap:6px;margin-top:4px;"></div>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px solid var(--border);">
+                <button id="deleteDraftWorkBtn" class="btn-danger-outline" type="button" onclick="deleteDraftWork()">Delete Work</button>
+                <button class="btn-primary" style="height:34px;padding:0 18px;" type="button" onclick="saveEditedWork()">Save Changes</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- TAB 2: SCHEDULE VIEW -->
+      <div id="scheduleTabView" style="display:none;">
+        <div class="schedule-container">
+          <section class="card">
+            <div style="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:14px;font-weight:700;">Schedule Task Reminder</span>
+              <button class="btn-pill" onclick="requestNotifPermission()">🔔 Enable Alerts</button>
+            </div>
+            <div class="sched-form">
+              <input id="schedTitleInput" class="form-input" type="text" placeholder="Task or work title..." />
+              <input id="schedDateInput" class="form-input" type="date" />
+              <input id="schedTimeInput" class="form-input" type="time" />
+              <button class="btn-primary" onclick="addScheduledTask()">+ Schedule</button>
+            </div>
+          </section>
+
+          <section class="card" style="padding:12px;">
+            <div style="font-size:13px;font-weight:700;margin-bottom:10px;">Scheduled Tasks</div>
+            <div id="scheduledTasksList" class="sched-list"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button id="navRoutineBtn" class="nav-tab active" onclick="switchBottomTab('routine')">
+        <span>📊</span>
+        <span>Routine</span>
+      </button>
+      <button id="navScheduleBtn" class="nav-tab" onclick="switchBottomTab('schedule')">
+        <span>⏰</span>
+        <span>Schedule</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Generic Input / Confirmation Modal -->
+  <div id="appModal" class="modal-backdrop" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div id="modalTitle" class="modal-title">Title</div>
+      <div id="modalDesc" class="modal-desc" style="display:none;"></div>
+      <input id="modalInput" class="modal-input" type="text" placeholder="Enter name..." />
+      <div class="modal-actions">
+        <button class="btn-pill" onclick="closeModal()">Cancel</button>
+        <button id="modalConfirmBtn" class="btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop" onclick="closeSettingsModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-title">⚙ Settings</div>
+      <div class="setting-row">
+        <span>Appearance Theme</span>
+        <button id="themeToggleBtn" class="btn-pill" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+      </div>
+      <div class="setting-row" style="border-bottom:none;">
+        <span>Browser Notifications</span>
+        <button class="btn-pill" onclick="requestNotifPermission()">Allow</button>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" onclick="closeSettingsModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'daily_routine_blank_tracker_v1';
+    const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    const STATE_BLANK = 0;
+    const STATE_TICK = 1;
+    const STATE_CROSS = 2;
+    const STATE_PARTIAL = 3;
+
+    let appState = {
+      activeRoutineId: null,
+      darkMode: false,
+      activeTab: 'routine',
+      routines: [],
+      schedules: [],
+      activeAlarmId: null
+    };
+
+    let currentSubpage = 'main';
+    let navStack = ['routine:main'];
+    let isHandlingPopState = false;
+    let activeResultTaskId = null;
+    let draftWork = null;
+    let modalCallback = null;
+    let currentZoom = 1;
+    let isFitMode = true;
+    let alarmInterval = null;
+
+    window.__canGoBack = false;
+
+    function uid(prefix = 'id') {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    function getTodayISO() {
+      const d = new Date();
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function parseLocalDate(isoStr) {
+      const [y, m, d] = (isoStr || getTodayISO()).split('-').map(Number);
+      return new Date(y, (m || 1) - 1, d || 1);
+    }
+
+    function getColumnDateInfo(startDateISO, dayIndexZeroBased) {
+      const base = parseLocalDate(startDateISO);
+      const dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() + dayIndexZeroBased);
+      const today = new Date();
+      const isToday = dt.getFullYear() === today.getFullYear() &&
+                      dt.getMonth() === today.getMonth() &&
+                      dt.getDate() === today.getDate();
+      return {
+        dayName: DAY_NAMES[dt.getDay()],
+        dateLabel: `${dt.getDate()} ${MONTH_NAMES[dt.getMonth()]}`,
+        fullLabel: `${DAY_NAMES[dt.getDay()]}, ${dt.getDate()} ${MONTH_NAMES[dt.getMonth()]}`,
+        isToday
+      };
+    }
+
+    function createBlankRoutine(name = 'Routine 1') {
+      return {
+        id: uid('routine'),
+        name,
+        startDate: getTodayISO(),
+        daysCount: 0,
+        tasks: [],
+        ticks: {},
+        subTicks: {}
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.routines) && parsed.routines.length > 0) {
+            appState = {
+              activeRoutineId: parsed.activeRoutineId || parsed.routines[0].id,
+              darkMode: !!parsed.darkMode,
+              activeTab: parsed.activeTab === 'schedule' ? 'schedule' : 'routine',
+              routines: parsed.routines,
+              schedules: Array.isArray(parsed.schedules) ? parsed.schedules : [],
+              activeAlarmId: parsed.activeAlarmId || null
+            };
+            appState.routines.forEach(r => {
+              if (!r.startDate) r.startDate = getTodayISO();
+              if (typeof r.daysCount !== 'number' || r.daysCount < 0) r.daysCount = 0;
+              if (!Array.isArray(r.tasks)) r.tasks = [];
+              if (!r.ticks) r.ticks = {};
+              if (!r.subTicks) r.subTicks = {};
+              r.tasks.forEach(t => {
+                if (!Array.isArray(t.subtasks)) t.subtasks = [];
+              });
+            });
+            return;
+          }
+        }
+      } catch (_) {}
+      const starter = createBlankRoutine('Routine 1');
+      appState = {
+        activeRoutineId: starter.id,
+        darkMode: false,
+        activeTab: 'routine',
+        routines: [starter],
+        schedules: [],
+        activeAlarmId: null
+      };
+      saveState();
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (_) {}
+    }
+
+    function getActiveRoutine() {
+      return appState.routines.find(r => r.id === appState.activeRoutineId) || appState.routines[0];
+    }
+
+    function runSplashAnimation() {
+      setTimeout(() => {
+        const el = document.getElementById('splashScreen');
+        if (el) el.classList.add('hide');
+      }, 950);
+    }
+
+    /* System / Browser Back Navigation Support */
+    function recordNavState(tab, subpage) {
+      const token = `${tab}:${subpage}`;
+      if (!isHandlingPopState && navStack[navStack.length - 1] !== token) {
+        navStack.push(token);
+        try {
+          window.history.pushState({ tab, subpage, depth: navStack.length }, '', window.location.href);
+        } catch (_) {}
+      }
+    }
+
+    function applyNavToken(token) {
+      const [tab, sub] = (token || 'routine:main').split(':');
+      appState.activeTab = tab === 'schedule' ? 'schedule' : 'routine';
+      currentSubpage = sub && sub !== 'none' ? sub : 'main';
+      saveState();
+      syncViewVisibility();
+      if (appState.activeTab === 'routine') {
+        if (currentSubpage === 'detailList') renderWorkTileGrid();
+        else if (currentSubpage === 'detailResult') renderReadonlyWorkResultPage();
+        else {
+          renderTable();
+          renderBarChart();
+        }
+      } else {
+        renderScheduleList();
+      }
+    }
+
+    function handleBackAction() {
+      if (document.getElementById('appModal').classList.contains('open')) {
+        closeModal();
+        window.__canGoBack = true;
+        return;
+      }
+      if (document.getElementById('settingsModal').classList.contains('open')) {
+        closeSettingsModal();
+        window.__canGoBack = true;
+        return;
+      }
+      if (document.getElementById('routineDrawer').classList.contains('open')) {
+        closeDrawer();
+        window.__canGoBack = true;
+        return;
+      }
+
+      if (appState.activeTab === 'schedule') {
+        switchBottomTab('routine');
+        window.__canGoBack = true;
+        return;
+      }
+
+      if (currentSubpage === 'detailResult') {
+        openDetailedWorkListPage();
+        window.__canGoBack = true;
+        return;
+      }
+
+      if (currentSubpage === 'detailList' || currentSubpage === 'editWork') {
+        returnToRoutineMainPage();
+        window.__canGoBack = true;
+        return;
+      }
+
+      window.__canGoBack = false;
+    }
+
+    window.addEventListener('popstate', () => {
+      isHandlingPopState = true;
+      if (document.getElementById('appModal').classList.contains('open')) {
+        closeModal();
+        isHandlingPopState = false;
+        return;
+      }
+      if (document.getElementById('settingsModal').classList.contains('open')) {
+        closeSettingsModal();
+        isHandlingPopState = false;
+        return;
+      }
+      if (document.getElementById('routineDrawer').classList.contains('open')) {
+        closeDrawer();
+        isHandlingPopState = false;
+        return;
+      }
+
+      if (navStack.length > 1) {
+        navStack.pop();
+        applyNavToken(navStack[navStack.length - 1]);
+      } else if (appState.activeTab === 'schedule') {
+        appState.activeTab = 'routine';
+        currentSubpage = 'main';
+        syncViewVisibility();
+        renderAll();
+      } else if (currentSubpage === 'detailResult') {
+        currentSubpage = 'detailList';
+        renderWorkTileGrid();
+        syncViewVisibility();
+      } else if (currentSubpage === 'detailList' || currentSubpage === 'editWork') {
+        currentSubpage = 'main';
+        syncViewVisibility();
+        renderAll();
+      }
+      isHandlingPopState = false;
+    });
+
+    /* Theme & Settings */
+    function applyTheme() {
+      document.body.classList.toggle('dark', appState.darkMode);
+      const btn = document.getElementById('themeToggleBtn');
+      if (btn) btn.textContent = appState.darkMode ? '☀️ Light Mode' : '🌙 Dark Mode';
+    }
+
+    function toggleDarkMode() {
+      appState.darkMode = !appState.darkMode;
+      applyTheme();
+      saveState();
+    }
+
+    function openSettingsModal() {
+      applyTheme();
+      document.getElementById('settingsModal').classList.add('open');
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settingsModal').classList.remove('open');
+    }
+
+    function updateRoutineStartDate(routineId, val) {
+      if (!val) return;
+      const r = appState.routines.find(x => x.id === routineId);
+      if (!r) return;
+      r.startDate = val;
+      saveState();
+      if (r.id === getActiveRoutine().id) {
+        renderTableHead();
+        renderBarChart();
+      }
+    }
+
+    /* Navigation Between Tabs & Subpages */
+    function syncViewVisibility() {
+      const isRoutineTab = appState.activeTab === 'routine';
+      const activeSub = (!currentSubpage || currentSubpage === 'none') ? 'main' : currentSubpage;
+      currentSubpage = activeSub;
+
+      document.getElementById('routineMainPage').style.display = (isRoutineTab && activeSub === 'main') ? 'block' : 'none';
+      document.getElementById('detailedWorkListPage').style.display = (isRoutineTab && activeSub === 'detailList') ? 'block' : 'none';
+      document.getElementById('workResultReadonlyPage').style.display = (isRoutineTab && activeSub === 'detailResult') ? 'block' : 'none';
+      document.getElementById('editWorkPage').style.display = (isRoutineTab && activeSub === 'editWork') ? 'block' : 'none';
+      document.getElementById('scheduleTabView').style.display = !isRoutineTab ? 'block' : 'none';
+      document.getElementById('routineZoomControls').style.display = (isRoutineTab && activeSub === 'main') ? 'inline-flex' : 'none';
+      document.getElementById('navRoutineBtn').classList.toggle('active', isRoutineTab);
+      document.getElementById('navScheduleBtn').classList.toggle('active', !isRoutineTab);
+    }
+
+    function showSubpage(pageName) {
+      currentSubpage = (!pageName || pageName === 'none') ? 'main' : pageName;
+      syncViewVisibility();
+      recordNavState(appState.activeTab, currentSubpage);
+    }
+
+    function switchBottomTab(tab) {
+      appState.activeTab = tab === 'schedule' ? 'schedule' : 'routine';
+      if (appState.activeTab === 'routine' && (!currentSubpage || currentSubpage === 'none')) {
+        currentSubpage = 'main';
+      }
+      saveState();
+      syncViewVisibility();
+      recordNavState(appState.activeTab, appState.activeTab === 'routine' ? currentSubpage : 'schedule');
+
+      if (appState.activeTab === 'routine') {
+        renderTable();
+        renderBarChart();
+        updateSummaryBadges();
+      } else {
+        renderScheduleList();
+      }
+    }
+
+    function returnToRoutineMainPage() {
+      appState.activeTab = 'routine';
+      currentSubpage = 'main';
+      saveState();
+      syncViewVisibility();
+      recordNavState('routine', 'main');
+      renderAll();
+    }
+
+    function openDetailedWorkListPage() {
+      appState.activeTab = 'routine';
+      renderWorkTileGrid();
+      showSubpage('detailList');
+    }
+
+    function openReadonlyWorkResult(taskId) {
+      activeResultTaskId = taskId;
+      appState.activeTab = 'routine';
+      renderReadonlyWorkResultPage();
+      showSubpage('detailResult');
+    }
+
+    /* Weight Rebalancing */
+    function rebalanceWeights(routine, changedTaskId = null, targetWeight = null) {
+      const tasks = routine.tasks;
+      if (!tasks.length) return;
+      if (tasks.length === 1) { tasks[0].weight = 100; return; }
+
+      if (changedTaskId !== null && targetWeight !== null) {
+        const changedTask = tasks.find(t => t.id === changedTaskId);
+        if (changedTask) {
+          const otherLockedSum = tasks
+            .filter(t => t.id !== changedTaskId && t.locked)
+            .reduce((acc, t) => acc + t.weight, 0);
+          changedTask.weight = Math.min(Math.max(0, 100 - otherLockedSum), Math.max(0, Math.round(targetWeight)));
+        }
+      }
+
+      const fixedTasks = tasks.filter(t => t.id === changedTaskId || t.locked);
+      const adjustableTasks = tasks.filter(t => t.id !== changedTaskId && !t.locked);
+      const remaining = 100 - fixedTasks.reduce((sum, t) => sum + t.weight, 0);
+
+      if (!adjustableTasks.length) {
+        const fallback = tasks.find(t => t.id === changedTaskId) || tasks[tasks.length - 1];
+        fallback.weight = Math.max(0, fallback.weight + remaining);
+        return;
+      }
+
+      if (remaining <= 0) {
+        adjustableTasks.forEach(t => { t.weight = 0; });
+        return;
+      }
+
+      const adjSum = adjustableTasks.reduce((sum, t) => sum + t.weight, 0);
+      const rawShares = adjustableTasks.map(t => ({
+        task: t,
+        exact: adjSum === 0 ? remaining / adjustableTasks.length : (t.weight / adjSum) * remaining
+      }));
+
+      let flooredSum = 0;
+      const dist = rawShares.map(item => {
+        const f = Math.floor(item.exact);
+        flooredSum += f;
+        return { task: item.task, f, rem: item.exact - f };
+      });
+
+      const leftover = remaining - flooredSum;
+      dist.sort((a, b) => b.rem - a.rem);
+      dist.forEach((d, idx) => { d.task.weight = d.f + (idx < leftover ? 1 : 0); });
+    }
+
+    /* Drawer & Zoom */
+    function openDrawer() {
+      renderDrawerList();
+      document.getElementById('drawerBackdrop').classList.add('open');
+      document.getElementById('routineDrawer').classList.add('open');
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawerBackdrop').classList.remove('open');
+      document.getElementById('routineDrawer').classList.remove('open');
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    }
+
+    function applyZoom(scale, fitActive = false) {
+      currentZoom = Math.max(0.5, Math.min(1.5, Number(scale.toFixed(2))));
+      isFitMode = fitActive;
+      const ws = document.getElementById('zoomableWorkspace');
+      ws.style.transform = currentZoom === 1 ? '' : `scale(${currentZoom})`;
+      ws.style.width = currentZoom === 1 ? '100%' : `${(100 / currentZoom).toFixed(2)}%`;
+      document.getElementById('zoomLevelBtn').textContent = isFitMode ? 'Fit' : `${Math.round(currentZoom * 100)}%`;
+    }
+
+    function adjustZoom(delta) { applyZoom(currentZoom + delta, false); }
+
+    function fitAllDaysToScreen() {
+      applyZoom(1, true);
+      renderTable();
+      renderBarChart();
+    }
+
+    /* Routine & Work CRUD */
+    function switchRoutine(routineId) {
+      appState.activeRoutineId = routineId;
+      saveState();
+      closeDrawer();
+      returnToRoutineMainPage();
+    }
+
+    function openNewRoutineModal() {
+      closeDrawer();
+      const nextNum = appState.routines.length + 1;
+      openModal({
+        title: 'New Routine',
+        inputValue: `Routine ${nextNum}`,
+        confirmText: 'Create',
+        onConfirm: (val) => {
+          const r = createBlankRoutine(val.trim() || `Routine ${nextNum}`);
+          appState.routines.push(r);
+          appState.activeRoutineId = r.id;
+          saveState();
+          returnToRoutineMainPage();
+        }
+      });
+    }
+
+    function openRenameRoutineModal(targetId = null) {
+      const r = targetId ? appState.routines.find(x => x.id === targetId) : getActiveRoutine();
+      if (!r) return;
+      openModal({
+        title: 'Rename Routine',
+        inputValue: r.name,
+        confirmText: 'Save',
+        onConfirm: (val) => {
+          if (val.trim()) {
+            r.name = val.trim();
+            saveState();
+            renderAll();
+          }
+        }
+      });
+    }
+
+    function confirmDeleteRoutine(targetId = null) {
+      if (appState.routines.length <= 1) return;
+      const r = targetId ? appState.routines.find(x => x.id === targetId) : getActiveRoutine();
+      if (!r) return;
+      openModal({
+        title: `Delete "${r.name}"?`,
+        description: 'This will permanently delete this routine and all its recorded days.',
+        hideInput: true,
+        confirmText: 'Delete',
+        onConfirm: () => {
+          appState.routines = appState.routines.filter(x => x.id !== r.id);
+          if (appState.activeRoutineId === r.id) {
+            appState.activeRoutineId = appState.routines[0].id;
+          }
+          saveState();
+          renderAll();
+        }
+      });
+    }
+
+    function openAddWorkModal() {
+      openModal({
+        title: 'Add Work',
+        inputValue: '',
+        placeholder: 'Activity name...',
+        confirmText: 'Add',
+        onConfirm: (val) => {
+          const name = val.trim();
+          if (!name) return;
+          const r = getActiveRoutine();
+          const task = { id: uid('task'), name, weight: 0, locked: false, expanded: false, subtasks: [] };
+          const fair = Math.round(100 / (r.tasks.length + 1));
+          r.tasks.push(task);
+          r.ticks[task.id] = {};
+          rebalanceWeights(r, task.id, fair);
+          saveState();
+          renderAll();
+        }
+      });
+    }
+
+    /* Dedicated Edit Work Page Logic */
+    function openEditWorkPage(taskId) {
+      const r = getActiveRoutine();
+      const task = r.tasks.find(t => t.id === taskId);
+      if (!task) return;
+
+      draftWork = {
+        id: task.id,
+        name: task.name,
+        weight: task.weight,
+        locked: !!task.locked,
+        subtasks: (task.subtasks || []).map(s => ({ id: s.id, name: s.name })),
+        removedSubIds: []
+      };
+
+      document.getElementById('editWorkNameInput').value = draftWork.name;
+      document.getElementById('editWorkWeightInput').value = draftWork.weight;
+      document.getElementById('newSubworkDraftInput').value = '';
+      document.getElementById('deleteDraftWorkBtn').style.display = r.tasks.length > 1 ? 'inline-flex' : 'none';
+      renderDraftLockBtn();
+      renderDraftSubworksList();
+      showSubpage('editWork');
+    }
+
+    function renderDraftLockBtn() {
+      const btn = document.getElementById('editWorkLockBtn');
+      btn.textContent = draftWork.locked ? '🔒 Locked' : '🔓 Unlocked';
+    }
+
+    function toggleDraftLock() {
+      const r = getActiveRoutine();
+      const otherLocked = r.tasks.filter(t => t.id !== draftWork.id && t.locked).length;
+      if (!draftWork.locked && otherLocked >= r.tasks.length - 1) return;
+      draftWork.locked = !draftWork.locked;
+      renderDraftLockBtn();
+    }
+
+    function addDraftSubwork() {
+      const inp = document.getElementById('newSubworkDraftInput');
+      const title = inp.value.trim();
+      if (!title || !draftWork) return;
+      draftWork.subtasks.push({ id: uid('sub'), name: title });
+      inp.value = '';
+      renderDraftSubworksList();
+    }
+
+    function removeDraftSubwork(subId) {
+      if (!draftWork) return;
+      draftWork.removedSubIds.push(subId);
+      draftWork.subtasks = draftWork.subtasks.filter(s => s.id !== subId);
+      renderDraftSubworksList();
+    }
+
+    function renderDraftSubworksList() {
+      const el = document.getElementById('editSubworksList');
+      if (!draftWork.subtasks.length) {
+        el.innerHTML = `<div style="font-size:11px;color:var(--muted);">No subworks yet.</div>`;
+        return;
+      }
+      el.innerHTML = draftWork.subtasks.map(s => `
+        <div class="subwork-edit-row">
+          <span>${escapeHtml(s.name)}</span>
+          <button class="mini-btn" type="button" onclick="removeDraftSubwork('${s.id}')">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function saveEditedWork() {
+      if (!draftWork) return;
+      const r = getActiveRoutine();
+      const task = r.tasks.find(t => t.id === draftWork.id);
+      if (!task) return;
+
+      const updatedName = document.getElementById('editWorkNameInput').value.trim();
+      const updatedWeight = Math.max(0, Math.min(100, parseInt(document.getElementById('editWorkWeightInput').value, 10) || 0));
+
+      task.name = updatedName || task.name;
+      task.locked = draftWork.locked;
+      task.subtasks = draftWork.subtasks.map(s => ({ id: s.id, name: s.name }));
+      if (task.subtasks.length > 0) task.expanded = true;
+
+      draftWork.removedSubIds.forEach(sid => {
+        if (r.subTicks[sid]) delete r.subTicks[sid];
+      });
+      task.subtasks.forEach(s => {
+        if (!r.subTicks[s.id]) r.subTicks[s.id] = {};
+      });
+
+      rebalanceWeights(r, task.id, updatedWeight);
+      syncParentStatesFromSubtasks(r, task);
+      draftWork = null;
+      saveState();
+      returnToRoutineMainPage();
+    }
+
+    function deleteDraftWork() {
+      if (!draftWork) return;
+      const r = getActiveRoutine();
+      if (r.tasks.length <= 1) return;
+      const tid = draftWork.id;
+      const task = r.tasks.find(t => t.id === tid);
+      if (task && task.subtasks) {
+        task.subtasks.forEach(s => delete r.subTicks[s.id]);
+      }
+      r.tasks = r.tasks.filter(t => t.id !== tid);
+      delete r.ticks[tid];
+      if (r.tasks.length === 1) r.tasks[0].locked = false;
+      rebalanceWeights(r);
+      draftWork = null;
+      saveState();
+      returnToRoutineMainPage();
+    }
+
+    function toggleExpandTask(taskId) {
+      const r = getActiveRoutine();
+      const task = r.tasks.find(t => t.id === taskId);
+      if (!task) return;
+      task.expanded = !task.expanded;
+      saveState();
+      renderTableBody();
+    }
+
+    /* Day Addition & Removal with Auto-Adjustment (Even from Middle) */
+    function addDayColumn() {
+      const r = getActiveRoutine();
+      r.daysCount = (Number(r.daysCount) || 0) + 1;
+      saveState();
+      renderAll();
+    }
+
+    function promptRemoveDay(dayNum) {
+      const r = getActiveRoutine();
+      if (r.daysCount < 1) return;
+      const info = getColumnDateInfo(r.startDate, dayNum - 1);
+      openModal({
+        title: `Remove Day ${dayNum} (${info.fullLabel})?`,
+        description: `This removes Day ${dayNum} and automatically shifts all following days left so the sequence stays continuous.`,
+        hideInput: true,
+        confirmText: 'Remove Day',
+        onConfirm: () => removeDayAt(dayNum)
+      });
+    }
+
+    function removeDayAt(dayNum) {
+      const r = getActiveRoutine();
+      if (r.daysCount < 1 || dayNum < 1 || dayNum > r.daysCount) return;
+
+      Object.keys(r.ticks || {}).forEach(tid => {
+        const map = r.ticks[tid] || {};
+        const nextMap = {};
+        for (let d = 1; d < r.daysCount; d++) {
+          if (d < dayNum) {
+            if (map[d] !== undefined) nextMap[d] = map[d];
+          } else {
+            if (map[d + 1] !== undefined) nextMap[d] = map[d + 1];
+          }
+        }
+        r.ticks[tid] = nextMap;
+      });
+
+      Object.keys(r.subTicks || {}).forEach(sid => {
+        const map = r.subTicks[sid] || {};
+        const nextMap = {};
+        for (let d = 1; d < r.daysCount; d++) {
+          if (d < dayNum) {
+            if (map[d] !== undefined) nextMap[d] = map[d];
+          } else {
+            if (map[d + 1] !== undefined) nextMap[d] = map[d + 1];
+          }
+        }
+        r.subTicks[sid] = nextMap;
+      });
+
+      r.daysCount -= 1;
+      saveState();
+      renderAll();
+      if (currentSubpage === 'detailResult') {
+        renderReadonlyWorkResultPage();
+      }
+    }
+
+    function getCellState(r, taskId, dayNum) {
+      const val = r.ticks[taskId]?.[dayNum];
+      if (val === true) return STATE_TICK;
+      if (val === STATE_TICK || val === STATE_CROSS || val === STATE_PARTIAL) return val;
+      return STATE_BLANK;
+    }
+
+    function cycleTaskTick(taskId, dayNum) {
+      const r = getActiveRoutine();
+      const task = r.tasks.find(t => t.id === taskId);
+      if (!r.ticks[taskId]) r.ticks[taskId] = {};
+      const curr = getCellState(r, taskId, dayNum);
+
+      let next = STATE_TICK;
+      if (curr === STATE_BLANK) next = STATE_TICK;
+      else if (curr === STATE_TICK) next = STATE_CROSS;
+      else next = STATE_BLANK;
+
+      r.ticks[taskId][dayNum] = next;
+
+      if (task && task.subtasks && task.subtasks.length > 0) {
+        task.subtasks.forEach(s => {
+          if (!r.subTicks[s.id]) r.subTicks[s.id] = {};
+          r.subTicks[s.id][dayNum] = (next === STATE_TICK);
+        });
+      }
+
+      saveState();
+      renderTableBody();
+      renderBarChart();
+      updateSummaryBadges();
+    }
+
+    function toggleSubtaskTick(taskId, subId, dayNum) {
+      const r = getActiveRoutine();
+      const task = r.tasks.find(t => t.id === taskId);
+      if (!task) return;
+      if (!r.subTicks[subId]) r.subTicks[subId] = {};
+      r.subTicks[subId][dayNum] = !r.subTicks[subId][dayNum];
+
+      applySubworkAutoStateForDay(r, task, dayNum);
+
+      saveState();
+      renderTableBody();
+      renderBarChart();
+      updateSummaryBadges();
+    }
+
+    function applySubworkAutoStateForDay(r, task, dayNum) {
+      const subs = task.subtasks || [];
+      if (!subs.length) return;
+      if (!r.ticks[task.id]) r.ticks[task.id] = {};
+
+      const doneCount = subs.filter(s => !!r.subTicks[s.id]?.[dayNum]).length;
+      if (doneCount === subs.length) {
+        r.ticks[task.id][dayNum] = STATE_TICK;
+      } else if (doneCount > 0) {
+        r.ticks[task.id][dayNum] = STATE_PARTIAL;
+      } else {
+        r.ticks[task.id][dayNum] = STATE_BLANK;
+      }
+    }
+
+    function syncParentStatesFromSubtasks(r, task) {
+      if (!task.subtasks || !task.subtasks.length) return;
+      for (let d = 1; d <= r.daysCount; d++) {
+        applySubworkAutoStateForDay(r, task, d);
+      }
+    }
+
+    function getTaskDayRatio(r, task, dayNum) {
+      const state = getCellState(r, task.id, dayNum);
+      if (state === STATE_TICK) return 1;
+      if (state === STATE_PARTIAL) {
+        if (task.subtasks && task.subtasks.length > 0) {
+          const done = task.subtasks.filter(s => !!r.subTicks[s.id]?.[dayNum]).length;
+          return done > 0 ? done / task.subtasks.length : 0.5;
+        }
+        return 0.5;
+      }
+      return 0;
+    }
+
+    function getDayScore(r, dayNum) {
+      if (!r || !r.tasks.length) return 0;
+      let total = 0;
+      for (const t of r.tasks) {
+        total += (Number(t.weight) || 0) * getTaskDayRatio(r, t, dayNum);
+      }
+      return Math.min(100, Math.round(total));
+    }
+
+    function getRoutineAverageScore(r) {
+      if (!r || !r.daysCount || !r.tasks.length) return 0;
+      let sum = 0;
+      for (let d = 1; d <= r.daysCount; d++) sum += getDayScore(r, d);
+      return Math.round(sum / r.daysCount);
+    }
+
+    /* Rendering */
+    function renderAll() {
+      applyTheme();
+      renderDrawerList();
+      renderHeader();
+      renderTable();
+      renderBarChart();
+      syncViewVisibility();
+      if (appState.activeTab === 'schedule') renderScheduleList();
+    }
+
+    function renderDrawerList() {
+      const el = document.getElementById('drawerRoutineList');
+      const canDel = appState.routines.length > 1;
+      el.innerHTML = appState.routines.map(r => {
+        const active = r.id === appState.activeRoutineId;
+        return `
+          <div class="drawer-card ${active ? 'active' : ''}">
+            <div class="drawer-card-top">
+              <button class="drawer-item-btn" onclick="switchRoutine('${r.id}')">${escapeHtml(r.name)}</button>
+              <button class="mini-btn" onclick="openRenameRoutineModal('${r.id}')" title="Rename">✎</button>
+              ${canDel ? `<button class="mini-btn" onclick="confirmDeleteRoutine('${r.id}')" title="Delete">✕</button>` : ''}
+            </div>
+            <div class="drawer-date-row">
+              <span>Start Date</span>
+              <input class="drawer-date-input" type="date" value="${r.startDate || getTodayISO()}" onchange="updateRoutineStartDate('${r.id}', this.value)" />
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderHeader() {
+      const r = getActiveRoutine();
+      document.getElementById('activeRoutineTitle').textContent = r.name;
+      updateSummaryBadges();
+    }
+
+    function updateSummaryBadges() {
+      const r = getActiveRoutine();
+      const sum = r.tasks.reduce((a, t) => a + (Number(t.weight) || 0), 0);
+      document.getElementById('overallAvgScore').textContent = `${getRoutineAverageScore(r)}%`;
+      const wt = document.getElementById('totalWeightBadge');
+      wt.textContent = `${sum}%`;
+      wt.className = sum === 100 ? 'wt-ok' : 'wt-warn';
+    }
+
+    function renderTable() {
+      renderTableHead();
+      renderTableBody();
+    }
+
+    function renderTableHead() {
+      const r = getActiveRoutine();
+      let days = '';
+      for (let d = 1; d <= r.daysCount; d++) {
+        const info = getColumnDateInfo(r.startDate, d - 1);
+        days += `
+          <th class="day-header-cell ${info.isToday ? 'today-col' : ''}" style="min-width:${isFitMode ? '42px' : '52px'}" onclick="promptRemoveDay(${d})" title="Day ${d} (${info.fullLabel}) — Click to remove day">
+            <span class="d-num">D${d}</span>
+            <span class="d-day">${info.dayName}</span>
+            <span class="d-date">${info.dateLabel}</span>
+          </th>
+        `;
+      }
+      document.getElementById('trackerTableHead').innerHTML = `
+        <tr>
+          <th class="sticky-col">Work</th>
+          ${days}
+        </tr>
+      `;
+    }
+
+    function renderStateBox(state, isSub = false) {
+      const subClass = isSub ? 'sub-tick-box' : '';
+      if (state === STATE_TICK) return `<div class="tick-box ${subClass} state-tick">✓</div>`;
+      if (state === STATE_CROSS) return `<div class="tick-box ${subClass} state-cross">✕</div>`;
+      if (state === STATE_PARTIAL) return `<div class="tick-box ${subClass} state-partial">−</div>`;
+      return `<div class="tick-box ${subClass}"></div>`;
+    }
+
+    function renderTableBody() {
+      const r = getActiveRoutine();
+      const tbody = document.getElementById('trackerTableBody');
+      if (!r.tasks.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="${r.daysCount + 1}" style="padding:24px;font-size:12px;color:var(--muted);">
+              Blank routine — tap <strong>+ Work</strong> and <strong>+ Day</strong> below whenever you are ready to start.
+            </td>
+          </tr>
+          <tr class="score-row"><td class="sticky-col">Daily Score</td></tr>
+        `;
+        return;
+      }
+
+      const rows = r.tasks.map(task => {
+        const hasSubs = task.subtasks && task.subtasks.length > 0;
+        let cells = '';
+        for (let d = 1; d <= r.daysCount; d++) {
+          const st = getCellState(r, task.id, d);
+          cells += `
+            <td class="tick-cell" onclick="cycleTaskTick('${task.id}', ${d})">
+              ${renderStateBox(st, false)}
+            </td>
+          `;
+        }
+
+        const mainRow = `
+          <tr>
+            <td class="sticky-col">
+              <div class="sticky-inner">
+                <button class="expand-btn" onclick="toggleExpandTask('${task.id}')" title="Show/Hide Subworks">
+                  ${hasSubs ? (task.expanded ? '▼' : '▶') : '•'}
+                </button>
+                <span class="task-label" onclick="openEditWorkPage('${task.id}')" title="Click to edit work">${escapeHtml(task.name)}</span>
+              </div>
+            </td>
+            ${cells}
+          </tr>
+        `;
+
+        let subRows = '';
+        if (hasSubs && task.expanded) {
+          subRows = task.subtasks.map(sub => {
+            let sCells = '';
+            for (let d = 1; d <= r.daysCount; d++) {
+              const checked = !!r.subTicks[sub.id]?.[d];
+              sCells += `
+                <td class="tick-cell" onclick="toggleSubtaskTick('${task.id}', '${sub.id}', ${d})">
+                  ${renderStateBox(checked ? STATE_TICK : STATE_BLANK, true)}
+                </td>
+              `;
+            }
+            return `
+              <tr class="subtask-row">
+                <td class="sticky-col">
+                  <div class="sticky-inner">
+                    <span class="subtask-label">↳ ${escapeHtml(sub.name)}</span>
+                  </div>
+                </td>
+                ${sCells}
+              </tr>
+            `;
+          }).join('');
+        }
+
+        return mainRow + subRows;
+      }).join('');
+
+      let scoreCells = '';
+      for (let d = 1; d <= r.daysCount; d++) {
+        scoreCells += `<td>${getDayScore(r, d)}%</td>`;
+      }
+
+      tbody.innerHTML = `${rows}<tr class="score-row"><td class="sticky-col">Daily Score</td>${scoreCells}</tr>`;
+    }
+
+    function renderBarChart() {
+      const r = getActiveRoutine();
+      let bars = '';
+      let labels = '';
+      for (let d = 1; d <= r.daysCount; d++) {
+        const s = getDayScore(r, d);
+        const info = getColumnDateInfo(r.startDate, d - 1);
+        const h = s > 0 ? Math.max(4, s) : 2;
+        const bg = s === 100 ? 'var(--success)' : s > 0 ? 'var(--brand)' : 'var(--border-strong)';
+        bars += `
+          <div class="bar-col" onmouseenter="updateReadout('Day ${d} (${info.fullLabel})', ${s})" onclick="updateReadout('Day ${d} (${info.fullLabel})', ${s})">
+            <div class="bar-fill" style="height:${h}%;background:${bg};"></div>
+          </div>
+        `;
+        labels += `<div class="x-label">D${d}</div>`;
+      }
+      document.getElementById('barChartBars').innerHTML = bars;
+      document.getElementById('barChartLabels').innerHTML = labels;
+    }
+
+    function updateReadout(label, s) {
+      document.getElementById('hoveredBarReadout').textContent = `${label}: ${s}%`;
+    }
+
+    /* Detailed Work Selection Page & Read-Only Result Page */
+    function renderWorkTileGrid() {
+      const r = getActiveRoutine();
+      const grid = document.getElementById('workTileGrid');
+      if (!r.tasks.length) {
+        grid.innerHTML = `<div style="font-size:12px;color:var(--muted);">No works added yet. Tap + Work on the routine screen to add one.</div>`;
+        return;
+      }
+      grid.innerHTML = r.tasks.map(t => `
+        <button class="work-select-tile" onclick="openReadonlyWorkResult('${t.id}')">
+          <div style="font-size:13px;font-weight:800;">${escapeHtml(t.name)}</div>
+          <div style="font-size:11px;color:var(--muted);">Weight: ${t.weight}% • ${(t.subtasks || []).length} Subworks</div>
+        </button>
+      `).join('');
+    }
+
+    function renderReadonlyWorkResultPage() {
+      const r = getActiveRoutine();
+      const task = r.tasks.find(t => t.id === activeResultTaskId) || r.tasks[0];
+      if (!task) return;
+
+      document.getElementById('readonlyWorkTitle').textContent = task.name;
+      document.getElementById('readonlyWorkMeta').textContent = `Weight: ${task.weight}% • Read-Only Summary`;
+
+      let currStreak = 0;
+      let bestStreak = 0;
+      let running = 0;
+      let totalRatio = 0;
+
+      for (let d = 1; d <= r.daysCount; d++) {
+        const st = getCellState(r, task.id, d);
+        const ratio = getTaskDayRatio(r, task, d);
+        totalRatio += ratio;
+        if (st === STATE_TICK || st === STATE_PARTIAL) {
+          running += 1;
+          if (running > bestStreak) bestStreak = running;
+        } else if (st === STATE_CROSS) {
+          running = 0;
+        }
+      }
+
+      for (let d = r.daysCount; d >= 1; d--) {
+        const st = getCellState(r, task.id, d);
+        if (st === STATE_BLANK) continue;
+        if (st === STATE_TICK || st === STATE_PARTIAL) currStreak++;
+        else break;
+      }
+
+      const compRate = r.daysCount > 0 ? Math.round((totalRatio / r.daysCount) * 100) : 0;
+      document.getElementById('roCurrentStreak').textContent = `${currStreak} Day${currStreak === 1 ? '' : 's'}`;
+      document.getElementById('roBestStreak').textContent = `${bestStreak} Day${bestStreak === 1 ? '' : 's'}`;
+      document.getElementById('roCompletionRate').textContent = `${compRate}%`;
+
+      let calHtml = '';
+      let barsHtml = '';
+      let labelsHtml = '';
+
+      for (let d = 1; d <= r.daysCount; d++) {
+        const info = getColumnDateInfo(r.startDate, d - 1);
+        const st = getCellState(r, task.id, d);
+        const pct = Math.round(getTaskDayRatio(r, task, d) * 100);
+        let cls = '';
+        let symbol = '·';
+        if (st === STATE_TICK) { cls = 'tick'; symbol = '✓'; }
+        else if (st === STATE_CROSS) { cls = 'cross'; symbol = '✕'; }
+        else if (st === STATE_PARTIAL) { cls = 'partial'; symbol = '−'; }
+
+        calHtml += `
+          <div class="cal-day ${cls}">
+            <div style="font-size:9px;font-weight:700;">D${d} • ${info.dayName}</div>
+            <div>${info.dateLabel}</div>
+            <div style="font-size:12px;margin-top:2px;">${symbol}</div>
+          </div>
+        `;
+
+        const h = pct > 0 ? Math.max(5, pct) : 2;
+        const barColor = st === STATE_TICK ? 'var(--success)' : st === STATE_PARTIAL ? 'var(--amber)' : st === STATE_CROSS ? 'var(--danger)' : 'var(--border-strong)';
+        barsHtml += `
+          <div class="bar-col" title="Day ${d} (${info.fullLabel}): ${pct}%">
+            <div class="bar-fill" style="height:${h}%;background:${barColor};"></div>
+          </div>
+        `;
+        labelsHtml += `<div class="x-label">D${d}</div>`;
+      }
+
+      document.getElementById('roCalendarGrid').innerHTML = calHtml;
+      document.getElementById('roWorkBars').innerHTML = barsHtml;
+      document.getElementById('roWorkLabels').innerHTML = labelsHtml;
+    }
+
+    /* Schedule & Sticky Non-Dismissible Notifications */
+    function initScheduleDefaults() {
+      const dateInp = document.getElementById('schedDateInput');
+      const timeInp = document.getElementById('schedTimeInput');
+      if (dateInp && !dateInp.value) dateInp.value = getTodayISO();
+      if (timeInp && !timeInp.value) {
+        const now = new Date(Date.now() + 5 * 60000);
+        timeInp.value = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      }
+    }
+
+    function requestNotifPermission() {
+      if ('Notification' in window) {
+        Notification.requestPermission().then(perm => {
+          if (perm === 'granted') {
+            new Notification('Habit ✓ Alerts Enabled', {
+              body: 'Scheduled task reminders will appear on time.'
+            });
+          }
+        });
+      }
+    }
+
+    function addScheduledTask() {
+      const titleEl = document.getElementById('schedTitleInput');
+      const dateEl = document.getElementById('schedDateInput');
+      const timeEl = document.getElementById('schedTimeInput');
+
+      const title = titleEl.value.trim();
+      const date = dateEl.value;
+      const time = timeEl.value;
+      if (!title || !date || !time) return;
+
+      const scheduledAt = new Date(`${date}T${time}:00`).getTime();
+      appState.schedules.push({
+        id: uid('sched'),
+        title,
+        date,
+        time,
+        scheduledAt,
+        status: 'pending'
+      });
+
+      titleEl.value = '';
+      saveState();
+      renderScheduleList();
+      requestNotifPermission();
+    }
+
+    function deleteScheduledTask(id) {
+      appState.schedules = appState.schedules.filter(s => s.id !== id);
+      if (appState.activeAlarmId === id) {
+        appState.activeAlarmId = null;
+        document.getElementById('stickyAlarmBar').classList.remove('active');
+      }
+      saveState();
+      renderScheduleList();
+    }
+
+    function renderScheduleList() {
+      initScheduleDefaults();
+      const listEl = document.getElementById('scheduledTasksList');
+      if (!appState.schedules.length) {
+        listEl.innerHTML = `<div style="font-size:12px;color:var(--muted);padding:12px 0;">No scheduled tasks yet. Add one above to get sticky reminders.</div>`;
+        return;
+      }
+
+      const sorted = [...appState.schedules].sort((a, b) => a.scheduledAt - b.scheduledAt);
+      listEl.innerHTML = sorted.map(item => {
+        const badgeCls = item.status === 'done' ? 'badge-done' : item.status === 'missed' ? 'badge-missed' : 'badge-pending';
+        const statusText = item.status === 'done' ? 'Done' : item.status === 'missed' ? 'Not Done' : 'Scheduled';
+        return `
+          <div class="sched-item">
+            <div class="sched-info">
+              <div class="sched-title">${escapeHtml(item.title)}</div>
+              <div class="sched-time">📅 ${item.date} at ⏰ ${item.time}</div>
+            </div>
+            <span class="badge-status ${badgeCls}">${statusText}</span>
+            <button class="mini-btn" onclick="triggerStickyAlarm('${item.id}')" title="Test Sticky Alert">🔔</button>
+            <button class="mini-btn" onclick="deleteScheduledTask('${item.id}')" title="Delete">✕</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function checkScheduledAlarms() {
+      const now = Date.now();
+      if (appState.activeAlarmId) {
+        const activeItem = appState.schedules.find(s => s.id === appState.activeAlarmId && s.status === 'pending');
+        if (activeItem) {
+          showStickyAlarmBanner(activeItem);
+          return;
+        } else {
+          appState.activeAlarmId = null;
+        }
+      }
+
+      const dueItem = appState.schedules.find(s => s.status === 'pending' && s.scheduledAt <= now);
+      if (dueItem) {
+        triggerStickyAlarm(dueItem.id);
+      }
+    }
+
+    function triggerStickyAlarm(id) {
+      const item = appState.schedules.find(s => s.id === id);
+      if (!item) return;
+      appState.activeAlarmId = item.id;
+      saveState();
+      showStickyAlarmBanner(item);
+      sendSystemStickyNotification(item);
+    }
+
+    function showStickyAlarmBanner(item) {
+      const bar = document.getElementById('stickyAlarmBar');
+      document.getElementById('alarmTaskTitle').textContent = item.title;
+      document.getElementById('alarmTaskMeta').textContent = `Scheduled: ${item.date} ${item.time} • Choose "Task Done" or "Not Done" to clear`;
+      bar.classList.add('active');
+    }
+
+    function sendSystemStickyNotification(item) {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      try {
+        const notif = new Notification(`⏰ Habit ✓ Reminder: ${item.title}`, {
+          body: `Scheduled for ${item.date} ${item.time}. Open Habit ✓ and select Task Done or Not Done.`,
+          requireInteraction: true,
+          tag: `sticky_${item.id}`,
+          renotify: true
+        });
+        notif.onclick = () => {
+          window.focus();
+          switchBottomTab('schedule');
+        };
+      } catch (_) {}
+    }
+
+    function resolveStickyAlarm(outcome) {
+      if (!appState.activeAlarmId) return;
+      const item = appState.schedules.find(s => s.id === appState.activeAlarmId);
+      if (item) {
+        item.status = outcome;
+      }
+      appState.activeAlarmId = null;
+      document.getElementById('stickyAlarmBar').classList.remove('active');
+      saveState();
+      renderScheduleList();
+      checkScheduledAlarms();
+    }
+
+    /* Generic Modal */
+    function openModal({ title, description = '', inputValue = '', placeholder = '', confirmText = 'Save', hideInput = false, onConfirm }) {
+      document.getElementById('modalTitle').textContent = title;
+      const descEl = document.getElementById('modalDesc');
+      descEl.textContent = description;
+      descEl.style.display = description ? 'block' : 'none';
+      const inp = document.getElementById('modalInput');
+      inp.style.display = hideInput ? 'none' : 'block';
+      inp.value = inputValue;
+      inp.placeholder = placeholder;
+      const btn = document.getElementById('modalConfirmBtn');
+      btn.textContent = confirmText;
+      modalCallback = () => { if (onConfirm) onConfirm(inp.value); closeModal(); };
+      btn.onclick = modalCallback;
+      document.getElementById('appModal').classList.add('open');
+      if (!hideInput) setTimeout(() => { inp.focus(); inp.select(); }, 30);
+    }
+
+    function closeModal() {
+      document.getElementById('appModal').classList.remove('open');
+      modalCallback = null;
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      runSplashAnimation();
+      loadState();
+      if (!currentSubpage || currentSubpage === 'none') currentSubpage = 'main';
+      navStack = [`${appState.activeTab}:${appState.activeTab === 'routine' ? currentSubpage : 'schedule'}`];
+      try {
+        window.history.replaceState({ tab: appState.activeTab, subpage: currentSubpage, depth: 1 }, '', window.location.href);
+      } catch (_) {}
+      renderAll();
+      initScheduleDefaults();
+      checkScheduledAlarms();
+      alarmInterval = setInterval(checkScheduledAlarms, 5000);
+    });
+  </script>
+</body>
+</html>
