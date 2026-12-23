@@ -1,15 +1,15 @@
 {
   "appName": "Habit✓",
-  "version": "1.3.0",
-  "versionCode": 4007,
-  "downloadUrl": "https://github.com/codehackers369/routine-tracker/releases/download/v1.3.0/Habit.apk",
-  "sha256": "651ca34e72d43d9de292e15e6c86c04e66002d7ad1430d2cae17fa400feef229",
+  "version": "1.4.0",
+  "versionCode": 4008,
+  "downloadUrl": "https://github.com/codehackers369/routine-tracker/releases/download/v1.4.0/Habit.apk",
+  "sha256": "0582be9556568bd4ac2c89ae57e16fb306faab76f7cbcfcbb2d23162b6dc523f",
   "mandatory": false,
   "changelog": [
-    "Keep work names visible while scrolling through days.",
-    "Schedule work inline without leaving Routine. Use the Schedule tab for standalone reminders. Answer work reminders with Done, Not done or Holiday.",
-    "Edit quantities in a larger dialog and highlight the selected work.",
-    "Try GenZ Mode, optional click sounds and PDF or CSV progress reports.",
-    "Receive future release notifications and verified APK downloads."
+    "Protect past and future checklist entries. Tap any Daily Score to lock or unlock that date.",
+    "Find step-by-step instructions and zoomable screenshots in Settings under About this app.",
+    "Choose PDF or Excel CSV directly when downloading a progress report.",
+    "See the selected work and all of its subworks highlighted together.",
+    "Enjoy blue accents in GenZ light mode."
   ]
 }

@@ -1,5 +1,13 @@
 # Android release history
 
+## [v1.4.0](https://github.com/codehackers369/routine-tracker/releases/tag/v1.4.0) · Build 4008
+
+- Protect past and future checklist entries. Tap any Daily Score to lock or unlock that date.
+- Find step-by-step instructions and zoomable screenshots in Settings under About this app.
+- Choose PDF or Excel CSV directly when downloading a progress report.
+- See the selected work and all of its subworks highlighted together.
+- Enjoy blue accents in GenZ light mode.
+
 ## [v1.3.0](https://github.com/codehackers369/routine-tracker/releases/tag/v1.3.0) ? Build 4007
 
 - Keep work names visible while scrolling through days.
