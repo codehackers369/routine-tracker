@@ -1,6 +1,6 @@
 {
-  "name": "Habit? Web Tracker",
-  "short_name": "Habit?",
+  "name": "Habit✓ Web Tracker",
+  "short_name": "Habit✓",
   "start_url": "./tracker.html",
   "display": "standalone",
   "background_color": "#f8fafc",
