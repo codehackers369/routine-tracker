@@ -1,0 +1,15 @@
+{
+  "name": "Habit? Web Tracker",
+  "short_name": "Habit?",
+  "start_url": "./tracker.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "./assets/logo.png",
+      "type": "image/png",
+      "sizes": "any"
+    }
+  ]
+}
