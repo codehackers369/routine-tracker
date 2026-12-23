@@ -1,0 +1,12 @@
+{
+  "appName": "Habit✓",
+  "version": "1.2.0",
+  "versionCode": 4005,
+  "downloadUrl": "https://github.com/codehackers369/routine-tracker/releases/download/v1.2.0/Habit.apk",
+  "mandatory": false,
+  "changelog": [
+    "Routine and habit tracking",
+    "Reminders and notifications",
+    "Performance improvements"
+  ]
+}
