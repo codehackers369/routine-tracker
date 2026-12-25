@@ -1,13 +1,12 @@
 {
   "appName": "Habit✓",
-  "version": "1.4.1",
-  "versionCode": 4010,
-  "downloadUrl": "https://github.com/codehackers369/routine-tracker/releases/download/v1.4.1/Habit.apk",
-  "sha256": "3008e269925c4521a492992ad39dd4cfb369be1c8997fd49cf45cea9adb2db66",
+  "version": "1.4.2",
+  "versionCode": 4011,
+  "downloadUrl": "https://github.com/codehackers369/routine-tracker/releases/download/v1.4.2/Habit.apk",
+  "sha256": "23ee8ef71316889a75fd7ea133170c40e466f20b47dd8b443d65c9d4e2a89a04",
   "mandatory": false,
   "changelog": [
-    "Enable Habit Voice in Settings and add the Quick Settings tile to speak without opening the dashboard.",
-    "Create one-time, daily or weekly reminders and mark today's tasks done by saying their exact names.",
-    "Choose which voice commands to allow, review commands before saving, or request offline speech recognition when supported."
+    "Switch on Dark Mode to see the new theme spread from the switch in rippling drops. Switch it off to watch the dark layer drain away.",
+    "The transition works in both classic and GenZ styles and respects reduced motion."
   ]
 }

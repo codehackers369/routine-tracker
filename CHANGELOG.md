@@ -1,5 +1,10 @@
 # Android release history
 
+## [v1.4.2](https://github.com/codehackers369/routine-tracker/releases/tag/v1.4.2) · Build 4011
+
+- Switch on Dark Mode to see the new theme spread from the switch in rippling drops. Switch it off to watch the dark layer drain away.
+- The transition works in both classic and GenZ styles and respects reduced motion.
+
 ## [v1.4.1](https://github.com/codehackers369/routine-tracker/releases/tag/v1.4.1) · Build 4010
 
 - Enable Habit Voice in Settings and add the Quick Settings tile to speak without opening the dashboard.
