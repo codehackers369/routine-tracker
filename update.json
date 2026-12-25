@@ -1,15 +1,13 @@
 {
   "appName": "Habit✓",
-  "version": "1.4.0",
-  "versionCode": 4008,
-  "downloadUrl": "https://github.com/codehackers369/routine-tracker/releases/download/v1.4.0/Habit.apk",
-  "sha256": "0582be9556568bd4ac2c89ae57e16fb306faab76f7cbcfcbb2d23162b6dc523f",
+  "version": "1.4.1",
+  "versionCode": 4010,
+  "downloadUrl": "https://github.com/codehackers369/routine-tracker/releases/download/v1.4.1/Habit.apk",
+  "sha256": "3008e269925c4521a492992ad39dd4cfb369be1c8997fd49cf45cea9adb2db66",
   "mandatory": false,
   "changelog": [
-    "Protect past and future checklist entries. Tap any Daily Score to lock or unlock that date.",
-    "Find step-by-step instructions and zoomable screenshots in Settings under About this app.",
-    "Choose PDF or Excel CSV directly when downloading a progress report.",
-    "See the selected work and all of its subworks highlighted together.",
-    "Enjoy blue accents in GenZ light mode."
+    "Enable Habit Voice in Settings and add the Quick Settings tile to speak without opening the dashboard.",
+    "Create one-time, daily or weekly reminders and mark today's tasks done by saying their exact names.",
+    "Choose which voice commands to allow, review commands before saving, or request offline speech recognition when supported."
   ]
 }

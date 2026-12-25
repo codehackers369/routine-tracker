@@ -1,5 +1,11 @@
 # Android release history
 
+## [v1.4.1](https://github.com/codehackers369/routine-tracker/releases/tag/v1.4.1) · Build 4010
+
+- Enable Habit Voice in Settings and add the Quick Settings tile to speak without opening the dashboard.
+- Create one-time, daily or weekly reminders and mark today's tasks done by saying their exact names.
+- Choose which voice commands to allow, review commands before saving, or request offline speech recognition when supported.
+
 ## [v1.4.0](https://github.com/codehackers369/routine-tracker/releases/tag/v1.4.0) · Build 4008
 
 - Protect past and future checklist entries. Tap any Daily Score to lock or unlock that date.
