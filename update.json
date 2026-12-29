@@ -1,12 +1,13 @@
 {
   "appName": "Habit✓",
-  "version": "1.5.2",
-  "versionCode": 4014,
-  "downloadUrl": "https://github.com/codehackers369/routine-tracker/releases/download/v1.5.2/Habit.apk",
-  "sha256": "2199f5f6a1c30d470f724e44f3fc417ae0d807a090614e0477d4f254e2de9092",
+  "version": "1.5.3",
+  "versionCode": 4015,
+  "downloadUrl": "https://github.com/codehackers369/routine-tracker/releases/download/v1.5.3/Habit.apk",
+  "sha256": "cca057afa3c292f61ad8e1da17865b3e42a76932e82d5a823efbfd6c04f01b48",
   "mandatory": false,
   "changelog": [
-    "Habit checks silently when opened. Tap Update to download, Remind me later to ask next time, or Not now for 2 days to pause prompts.",
-    "Use Settings to check manually at any time."
+    "Return to your last day and zoom in each routine.",
+    "Use Additional work to start on a later date without changing earlier scores.",
+    "Explore the updated About this app guide with screenshots."
   ]
 }
