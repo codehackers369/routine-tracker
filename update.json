@@ -1,12 +1,12 @@
 {
   "appName": "Habit✓",
-  "version": "1.5.1",
-  "versionCode": 4013,
-  "downloadUrl": "https://github.com/codehackers369/routine-tracker/releases/download/v1.5.1/Habit.apk",
-  "sha256": "cd30b291faab38201c96b46be1d9896c4f2fcfe9c76a180c7576418eb91b5a3a",
+  "version": "1.5.2",
+  "versionCode": 4014,
+  "downloadUrl": "https://github.com/codehackers369/routine-tracker/releases/download/v1.5.2/Habit.apk",
+  "sha256": "2199f5f6a1c30d470f724e44f3fc417ae0d807a090614e0477d4f254e2de9092",
   "mandatory": false,
   "changelog": [
-    "Fix offline AI task suggestions, multiple matches and AM or PM follow-ups.",
-    "Test and repair the offline model from Habit Voice without changing your tasks."
+    "Habit checks silently when opened. Tap Update to download, Remind me later to ask next time, or Not now for 2 days to pause prompts.",
+    "Use Settings to check manually at any time."
   ]
 }
