@@ -1,14 +1,12 @@
 {
   "appName": "Habit✓",
-  "version": "1.5.0",
-  "versionCode": 4012,
-  "downloadUrl": "https://github.com/codehackers369/routine-tracker/releases/download/v1.5.0/Habit.apk",
-  "sha256": "61760f792d1a7bb88a831a3103743a5b7cdd98b7a85a9dd72651f12c6f33d12d",
+  "version": "1.5.1",
+  "versionCode": 4013,
+  "downloadUrl": "https://github.com/codehackers369/routine-tracker/releases/download/v1.5.1/Habit.apk",
+  "sha256": "cd30b291faab38201c96b46be1d9896c4f2fcfe9c76a180c7576418eb91b5a3a",
   "mandatory": false,
   "changelog": [
-    "Use active hours and selected weekdays for minute and hour reminders.",
-    "Speak naturally, answer voice questions and optionally enable offline task matching.",
-    "Try the new GenZ transition, reorganized settings and audible feedback.",
-    "Switch to the 1.4.2 compatibility edition in Settings without uninstalling."
+    "Fix offline AI task suggestions, multiple matches and AM or PM follow-ups.",
+    "Test and repair the offline model from Habit Voice without changing your tasks."
   ]
 }
