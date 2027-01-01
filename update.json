@@ -1,13 +1,13 @@
 {
   "appName": "Habit✓",
-  "version": "1.5.3",
-  "versionCode": 4015,
-  "downloadUrl": "https://github.com/codehackers369/routine-tracker/releases/download/v1.5.3/Habit.apk",
-  "sha256": "cca057afa3c292f61ad8e1da17865b3e42a76932e82d5a823efbfd6c04f01b48",
+  "version": "1.5.4",
+  "versionCode": 4016,
+  "downloadUrl": "https://github.com/codehackers369/routine-tracker/releases/download/v1.5.4/Habit.apk",
+  "sha256": "337240691d0310f4ed5e72e69e9647bfa6a458b9a4c348dcb2f18488cad22e7c",
   "mandatory": false,
   "changelog": [
-    "Return to your last day and zoom in each routine.",
-    "Use Additional work to start on a later date without changing earlier scores.",
-    "Explore the updated About this app guide with screenshots."
+    "Link an NFC tag in Edit Work to add a quantity or complete work with a tap.",
+    "Unfinished past days show crosses and keep partial credit. Holidays earn full credit.",
+    "Set custom minute or hour intervals and expand reminders for spaced action buttons and 12-hour time. Holiday appears only for linked work."
   ]
 }
